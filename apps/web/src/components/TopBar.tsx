@@ -49,7 +49,7 @@ export function TopBar({
           <span>
             {isCompiling
               ? 'Compiling in Worker...'
-              : `Local Browser Worker · 0 Uploads (${compileMs} ms)`}
+              : `0 Uploads · Local Worker (${compileMs} ms)`}
           </span>
         </span>
       </div>

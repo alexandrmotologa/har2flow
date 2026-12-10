@@ -101,8 +101,15 @@ pre,
   width: 100%;
   max-width: 1680px;
   margin: 0 auto;
-  padding: 12px 16px 24px;
-  gap: 12px;
+  padding: 10px 10px 20px;
+  gap: 10px;
+}
+
+@media (min-width: 640px) {
+  .app-shell {
+    padding: 12px 16px 24px;
+    gap: 12px;
+  }
 }
 
 .topbar {
@@ -110,8 +117,8 @@ pre,
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  padding: 10px 14px;
+  gap: 10px;
+  padding: 10px 12px;
   background: var(--color-card);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
@@ -119,8 +126,9 @@ pre,
 
 .brand-group {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 10px;
+  gap: 8px 10px;
   min-width: 0;
 }
 
@@ -309,7 +317,14 @@ pre,
   flex-wrap: wrap;
   align-items: center;
   gap: 6px;
-  margin-left: auto;
+  width: 100%;
+}
+
+@media (min-width: 768px) {
+  .domain-filter-form {
+    width: auto;
+    margin-left: auto;
+  }
 }
 
 .text-input {
@@ -320,7 +335,15 @@ pre,
   background: var(--color-background);
   color: var(--color-foreground);
   font-size: 12px;
-  min-width: 180px;
+  min-width: 120px;
+}
+
+.domain-filter-form .text-input {
+  flex: 1 1 140px;
+}
+
+input.text-input {
+  height: 32px;
 }
 
 .text-input::placeholder {
@@ -506,9 +529,10 @@ pre,
 
 .endpoint-top {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: 6px 8px;
 }
 
 .endpoint-path {

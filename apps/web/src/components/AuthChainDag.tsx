@@ -47,17 +47,17 @@ export function AuthChainDag({
   const clusters = graph.clusters;
   const visibleEdges = graph.edges.filter((e) => matchesTokenFilter(e.tokenKind, tokenFilter));
 
-  const nodeWidth = 196;
-  const nodeHeight = 76;
-  const gapX = 56;
-  const startX = 24;
-  const nodeY = 128;
+  const nodeWidth = 172;
+  const nodeHeight = 74;
+  const gapX = 32;
+  const startX = 16;
+  const nodeY = 122;
 
   const baseWidth = Math.max(
-    680,
+    640,
     startX * 2 + clusters.length * nodeWidth + Math.max(0, clusters.length - 1) * gapX,
   );
-  const baseHeight = 250;
+  const baseHeight = 232;
 
   const clusterPositions = new Map<string, { x: number; y: number; cx: number; topY: number }>();
   clusters.forEach((c, idx) => {
