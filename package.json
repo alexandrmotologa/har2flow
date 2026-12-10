@@ -9,12 +9,12 @@
     "apps/*"
   ],
   "scripts": {
-    "build": "npm run build --workspaces --if-present",
+    "build": "npm run build --workspace=@har2flow/har-core && npm run build --workspace=@har2flow/chain-solver && npm run build --workspace=@har2flow/schema-inferrer && npm run build --workspace=@har2flow/emitters && npm run build --workspace=@har2flow/cli && npm run build --workspace=@har2flow/web",
     "test": "vitest run",
     "test:watch": "vitest",
-    "typecheck": "npm run typecheck --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspace=@har2flow/har-core && npm run typecheck --workspace=@har2flow/chain-solver && npm run typecheck --workspace=@har2flow/schema-inferrer && npm run typecheck --workspace=@har2flow/emitters && npm run typecheck --workspace=@har2flow/cli && npm run typecheck --workspace=@har2flow/web",
     "dev:web": "npm run dev --workspace=@har2flow/web",
-    "build:web": "npm run build --workspace=@har2flow/web",
+    "build:web": "npm run build --workspace=@har2flow/har-core && npm run build --workspace=@har2flow/chain-solver && npm run build --workspace=@har2flow/schema-inferrer && npm run build --workspace=@har2flow/emitters && npm run build --workspace=@har2flow/web",
     "cli": "node apps/cli/dist/index.js"
   },
   "devDependencies": {
