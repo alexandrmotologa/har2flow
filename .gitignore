@@ -1,0 +1,32 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Build outputs
+dist/
+build/
+.next/
+out/
+*.tsbuildinfo
+
+# Logs & temp
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+tmp/
+.tmp/
+
+# Environment
+.env
+.env*.local
+
+# Test & coverage
+coverage/
+playwright-report/
+test-results/
+
+# Local captures (never commit real user HAR traces)
+*.local.har
+captures/

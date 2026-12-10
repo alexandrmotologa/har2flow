@@ -1,0 +1,29 @@
+{
+  "name": "har2flow",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Zero-upload HAR reverse-engineering engine: strips noise, redacts secrets with salted hashes, infers auth/CSRF dependency graphs, and emits n8n workflows and typed MCP servers.",
+  "license": "MIT",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "build": "npm run build --workspaces --if-present",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "dev:web": "npm run dev --workspace=@har2flow/web",
+    "build:web": "npm run build --workspace=@har2flow/web",
+    "cli": "node apps/cli/dist/index.js"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "vitest": "^3.0.4"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

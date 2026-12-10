@@ -1,0 +1,4728 @@
+{
+  "log": {
+    "version": "1.2",
+    "creator": {
+      "name": "har2flow-sample-generator",
+      "version": "0.1.0"
+    },
+    "entries": [
+      {
+        "startedDateTime": "2026-05-14T11:00:00.000Z",
+        "time": 18,
+        "request": {
+          "method": "POST",
+          "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-99881122"
+        },
+        "response": {
+          "status": 204,
+          "content": {
+            "mimeType": "text/plain",
+            "text": ""
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:00.035Z",
+        "time": 22,
+        "_resourceType": "script",
+        "request": {
+          "method": "GET",
+          "url": "https://admin.cloudpulse.io/static/js/vendor.chunk.js?v=1"
+        },
+        "response": {
+          "status": 200,
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "application/javascript"
+            }
+          ],
+          "content": {
+            "mimeType": "application/javascript",
+            "text": "/* static asset */"
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:00.070Z",
+        "time": 22,
+        "_resourceType": "stylesheet",
+        "request": {
+          "method": "GET",
+          "url": "https://admin.cloudpulse.io/static/css/main.css?v=2"
+        },
+        "response": {
+          "status": 200,
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "text/css"
+            }
+          ],
+          "content": {
+            "mimeType": "text/css",
+            "text": "/* static asset */"
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:00.105Z",
+        "time": 22,
+        "_resourceType": "font",
+        "request": {
+          "method": "GET",
+          "url": "https://admin.cloudpulse.io/static/fonts/inter-var.woff2?v=3"
+        },
+        "response": {
+          "status": 200,
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "font/woff2"
+            }
+          ],
+          "content": {
+            "mimeType": "font/woff2",
+            "text": "/* static asset */"
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:00.140Z",
+        "time": 22,
+        "_resourceType": "image",
+        "request": {
+          "method": "GET",
+          "url": "https://admin.cloudpulse.io/static/img/logo-mark.svg?v=4"
+        },
+        "response": {
+          "status": 200,
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "image/svg+xml"
+            }
+          ],
+          "content": {
+            "mimeType": "image/svg+xml",
+            "text": "/* static asset */"
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:00.175Z",
+        "time": 18,
+        "request": {
+          "method": "POST",
+          "url": "https://us.i.posthog.com/e/"
+        },
+        "response": {
+          "status": 204,
+          "content": {
+            "mimeType": "text/plain",
+            "text": ""
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:00.210Z",
+        "time": 22,
+        "_resourceType": "other",
+        "request": {
+          "method": "GET",
+          "url": "https://admin.cloudpulse.io/static/js/charts.chunk.js.map?v=6"
+        },
+        "response": {
+          "status": 200,
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "content": {
+            "mimeType": "application/json",
+            "text": "/* static asset */"
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:00.245Z",
+        "time": 22,
+        "_resourceType": "script",
+        "request": {
+          "method": "GET",
+          "url": "https://admin.cloudpulse.io/static/js/app.bundle.js?v=7"
+        },
+        "response": {
+          "status": 200,
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "application/javascript"
+            }
+          ],
+          "content": {
+            "mimeType": "application/javascript",
+            "text": "/* static asset */"
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:00.280Z",
+        "time": 22,
+        "_resourceType": "script",
+        "request": {
+          "method": "GET",
+          "url": "https://admin.cloudpulse.io/static/js/vendor.chunk.js?v=8"
+        },
+        "response": {
+          "status": 200,
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "application/javascript"
+            }
+          ],
+          "content": {
+            "mimeType": "application/javascript",
+            "text": "/* static asset */"
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:00.315Z",
+        "time": 9,
+        "request": {
+          "method": "OPTIONS",
+          "url": "https://admin.cloudpulse.io/api/v1/health"
+        },
+        "response": {
+          "status": 204,
+          "headers": [
+            {
+              "name": "Access-Control-Allow-Origin",
+              "value": "*"
+            }
+          ]
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:00.350Z",
+        "time": 18,
+        "request": {
+          "method": "POST",
+          "url": "https://api.segment.io/v1/t"
+        },
+        "response": {
+          "status": 204,
+          "content": {
+            "mimeType": "text/plain",
+            "text": ""
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:00.385Z",
+        "time": 22,
+        "_resourceType": "image",
+        "request": {
+          "method": "GET",
+          "url": "https://admin.cloudpulse.io/static/img/logo-mark.svg?v=11"
+        },
+        "response": {
+          "status": 200,
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "image/svg+xml"
+            }
+          ],
+          "content": {
+            "mimeType": "image/svg+xml",
+            "text": "/* static asset */"
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:00.420Z",
+        "time": 22,
+        "_resourceType": "image",
+        "request": {
+          "method": "GET",
+          "url": "https://admin.cloudpulse.io/static/img/avatar-placeholder.png?v=12"
+        },
+        "response": {
+          "status": 200,
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "image/png"
+            }
+          ],
+          "content": {
+            "mimeType": "image/png",
+            "text": "/* static asset */"
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:00.455Z",
+        "time": 22,
+        "_resourceType": "other",
+        "request": {
+          "method": "GET",
+          "url": "https://admin.cloudpulse.io/static/js/charts.chunk.js.map?v=13"
+        },
+        "response": {
+          "status": 200,
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "content": {
+            "mimeType": "application/json",
+            "text": "/* static asset */"
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:00.490Z",
+        "time": 22,
+        "_resourceType": "script",
+        "request": {
+          "method": "GET",
+          "url": "https://admin.cloudpulse.io/static/js/app.bundle.js?v=14"
+        },
+        "response": {
+          "status": 200,
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "application/javascript"
+            }
+          ],
+          "content": {
+            "mimeType": "application/javascript",
+            "text": "/* static asset */"
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:00.525Z",
+        "time": 18,
+        "request": {
+          "method": "POST",
+          "url": "https://px.ads.linkedin.com/collect/"
+        },
+        "response": {
+          "status": 204,
+          "content": {
+            "mimeType": "text/plain",
+            "text": ""
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:00.560Z",
+        "time": 22,
+        "_resourceType": "stylesheet",
+        "request": {
+          "method": "GET",
+          "url": "https://admin.cloudpulse.io/static/css/main.css?v=16"
+        },
+        "response": {
+          "status": 200,
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "text/css"
+            }
+          ],
+          "content": {
+            "mimeType": "text/css",
+            "text": "/* static asset */"
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:00.595Z",
+        "time": 22,
+        "_resourceType": "font",
+        "request": {
+          "method": "GET",
+          "url": "https://admin.cloudpulse.io/static/fonts/inter-var.woff2?v=17"
+        },
+        "response": {
+          "status": 200,
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "font/woff2"
+            }
+          ],
+          "content": {
+            "mimeType": "font/woff2",
+            "text": "/* static asset */"
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:00.630Z",
+        "time": 9,
+        "request": {
+          "method": "OPTIONS",
+          "url": "https://admin.cloudpulse.io/api/v1/health"
+        },
+        "response": {
+          "status": 204,
+          "headers": [
+            {
+              "name": "Access-Control-Allow-Origin",
+              "value": "*"
+            }
+          ]
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:00.665Z",
+        "time": 22,
+        "_resourceType": "image",
+        "request": {
+          "method": "GET",
+          "url": "https://admin.cloudpulse.io/static/img/avatar-placeholder.png?v=19"
+        },
+        "response": {
+          "status": 200,
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "image/png"
+            }
+          ],
+          "content": {
+            "mimeType": "image/png",
+            "text": "/* static asset */"
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:00.700Z",
+        "time": 18,
+        "request": {
+          "method": "POST",
+          "url": "https://static.hotjar.com/c/hotjar-3321.js"
+        },
+        "response": {
+          "status": 204,
+          "content": {
+            "mimeType": "text/plain",
+            "text": ""
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:00.735Z",
+        "time": 22,
+        "_resourceType": "script",
+        "request": {
+          "method": "GET",
+          "url": "https://admin.cloudpulse.io/static/js/app.bundle.js?v=21"
+        },
+        "response": {
+          "status": 200,
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "application/javascript"
+            }
+          ],
+          "content": {
+            "mimeType": "application/javascript",
+            "text": "/* static asset */"
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:00.770Z",
+        "time": 22,
+        "_resourceType": "script",
+        "request": {
+          "method": "GET",
+          "url": "https://admin.cloudpulse.io/static/js/vendor.chunk.js?v=22"
+        },
+        "response": {
+          "status": 200,
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "application/javascript"
+            }
+          ],
+          "content": {
+            "mimeType": "application/javascript",
+            "text": "/* static asset */"
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:00.805Z",
+        "time": 22,
+        "_resourceType": "stylesheet",
+        "request": {
+          "method": "GET",
+          "url": "https://admin.cloudpulse.io/static/css/main.css?v=23"
+        },
+        "response": {
+          "status": 200,
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "text/css"
+            }
+          ],
+          "content": {
+            "mimeType": "text/css",
+            "text": "/* static asset */"
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:00.840Z",
+        "time": 22,
+        "_resourceType": "font",
+        "request": {
+          "method": "GET",
+          "url": "https://admin.cloudpulse.io/static/fonts/inter-var.woff2?v=24"
+        },
+        "response": {
+          "status": 200,
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "font/woff2"
+            }
+          ],
+          "content": {
+            "mimeType": "font/woff2",
+            "text": "/* static asset */"
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:00.875Z",
+        "time": 18,
+        "request": {
+          "method": "POST",
+          "url": "https://o45011.ingest.sentry.io/api/9912/envelope/"
+        },
+        "response": {
+          "status": 204,
+          "content": {
+            "mimeType": "text/plain",
+            "text": ""
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:00.910Z",
+        "time": 22,
+        "_resourceType": "image",
+        "request": {
+          "method": "GET",
+          "url": "https://admin.cloudpulse.io/static/img/avatar-placeholder.png?v=26"
+        },
+        "response": {
+          "status": 200,
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "image/png"
+            }
+          ],
+          "content": {
+            "mimeType": "image/png",
+            "text": "/* static asset */"
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:00.945Z",
+        "time": 9,
+        "request": {
+          "method": "OPTIONS",
+          "url": "https://admin.cloudpulse.io/api/v1/health"
+        },
+        "response": {
+          "status": 204,
+          "headers": [
+            {
+              "name": "Access-Control-Allow-Origin",
+              "value": "*"
+            }
+          ]
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:00.980Z",
+        "time": 22,
+        "_resourceType": "script",
+        "request": {
+          "method": "GET",
+          "url": "https://admin.cloudpulse.io/static/js/app.bundle.js?v=28"
+        },
+        "response": {
+          "status": 200,
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "application/javascript"
+            }
+          ],
+          "content": {
+            "mimeType": "application/javascript",
+            "text": "/* static asset */"
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:01.015Z",
+        "time": 22,
+        "_resourceType": "script",
+        "request": {
+          "method": "GET",
+          "url": "https://admin.cloudpulse.io/static/js/vendor.chunk.js?v=29"
+        },
+        "response": {
+          "status": 200,
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "application/javascript"
+            }
+          ],
+          "content": {
+            "mimeType": "application/javascript",
+            "text": "/* static asset */"
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:01.050Z",
+        "time": 18,
+        "request": {
+          "method": "POST",
+          "url": "https://browser-intake-datadoghq.com/api/v2/logs"
+        },
+        "response": {
+          "status": 204,
+          "content": {
+            "mimeType": "text/plain",
+            "text": ""
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:01.085Z",
+        "time": 22,
+        "_resourceType": "font",
+        "request": {
+          "method": "GET",
+          "url": "https://admin.cloudpulse.io/static/fonts/inter-var.woff2?v=31"
+        },
+        "response": {
+          "status": 200,
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "font/woff2"
+            }
+          ],
+          "content": {
+            "mimeType": "font/woff2",
+            "text": "/* static asset */"
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:01.120Z",
+        "time": 22,
+        "_resourceType": "image",
+        "request": {
+          "method": "GET",
+          "url": "https://admin.cloudpulse.io/static/img/logo-mark.svg?v=32"
+        },
+        "response": {
+          "status": 200,
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "image/svg+xml"
+            }
+          ],
+          "content": {
+            "mimeType": "image/svg+xml",
+            "text": "/* static asset */"
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:01.155Z",
+        "time": 22,
+        "_resourceType": "image",
+        "request": {
+          "method": "GET",
+          "url": "https://admin.cloudpulse.io/static/img/avatar-placeholder.png?v=33"
+        },
+        "response": {
+          "status": 200,
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "image/png"
+            }
+          ],
+          "content": {
+            "mimeType": "image/png",
+            "text": "/* static asset */"
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:01.190Z",
+        "time": 22,
+        "_resourceType": "other",
+        "request": {
+          "method": "GET",
+          "url": "https://admin.cloudpulse.io/static/js/charts.chunk.js.map?v=34"
+        },
+        "response": {
+          "status": 200,
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "content": {
+            "mimeType": "application/json",
+            "text": "/* static asset */"
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:01.225Z",
+        "time": 18,
+        "request": {
+          "method": "POST",
+          "url": "https://api-js.mixpanel.com/track/"
+        },
+        "response": {
+          "status": 204,
+          "content": {
+            "mimeType": "text/plain",
+            "text": ""
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:01.260Z",
+        "time": 9,
+        "request": {
+          "method": "OPTIONS",
+          "url": "https://admin.cloudpulse.io/api/v1/health"
+        },
+        "response": {
+          "status": 204,
+          "headers": [
+            {
+              "name": "Access-Control-Allow-Origin",
+              "value": "*"
+            }
+          ]
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:01.295Z",
+        "time": 22,
+        "_resourceType": "stylesheet",
+        "request": {
+          "method": "GET",
+          "url": "https://admin.cloudpulse.io/static/css/main.css?v=37"
+        },
+        "response": {
+          "status": 200,
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "text/css"
+            }
+          ],
+          "content": {
+            "mimeType": "text/css",
+            "text": "/* static asset */"
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:01.330Z",
+        "time": 22,
+        "_resourceType": "font",
+        "request": {
+          "method": "GET",
+          "url": "https://admin.cloudpulse.io/static/fonts/inter-var.woff2?v=38"
+        },
+        "response": {
+          "status": 200,
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "font/woff2"
+            }
+          ],
+          "content": {
+            "mimeType": "font/woff2",
+            "text": "/* static asset */"
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:01.365Z",
+        "time": 22,
+        "_resourceType": "image",
+        "request": {
+          "method": "GET",
+          "url": "https://admin.cloudpulse.io/static/img/logo-mark.svg?v=39"
+        },
+        "response": {
+          "status": 200,
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "image/svg+xml"
+            }
+          ],
+          "content": {
+            "mimeType": "image/svg+xml",
+            "text": "/* static asset */"
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:01.400Z",
+        "time": 18,
+        "request": {
+          "method": "POST",
+          "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-99881122"
+        },
+        "response": {
+          "status": 204,
+          "content": {
+            "mimeType": "text/plain",
+            "text": ""
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:01.435Z",
+        "time": 22,
+        "_resourceType": "other",
+        "request": {
+          "method": "GET",
+          "url": "https://admin.cloudpulse.io/static/js/charts.chunk.js.map?v=41"
+        },
+        "response": {
+          "status": 200,
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "content": {
+            "mimeType": "application/json",
+            "text": "/* static asset */"
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:01.470Z",
+        "time": 22,
+        "_resourceType": "script",
+        "request": {
+          "method": "GET",
+          "url": "https://admin.cloudpulse.io/static/js/app.bundle.js?v=42"
+        },
+        "response": {
+          "status": 200,
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "application/javascript"
+            }
+          ],
+          "content": {
+            "mimeType": "application/javascript",
+            "text": "/* static asset */"
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:01.505Z",
+        "time": 22,
+        "_resourceType": "script",
+        "request": {
+          "method": "GET",
+          "url": "https://admin.cloudpulse.io/static/js/vendor.chunk.js?v=43"
+        },
+        "response": {
+          "status": 200,
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "application/javascript"
+            }
+          ],
+          "content": {
+            "mimeType": "application/javascript",
+            "text": "/* static asset */"
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:01.540Z",
+        "time": 22,
+        "_resourceType": "stylesheet",
+        "request": {
+          "method": "GET",
+          "url": "https://admin.cloudpulse.io/static/css/main.css?v=44"
+        },
+        "response": {
+          "status": 200,
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "text/css"
+            }
+          ],
+          "content": {
+            "mimeType": "text/css",
+            "text": "/* static asset */"
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:01.575Z",
+        "time": 18,
+        "request": {
+          "method": "POST",
+          "url": "https://us.i.posthog.com/e/"
+        },
+        "response": {
+          "status": 204,
+          "content": {
+            "mimeType": "text/plain",
+            "text": ""
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:01.610Z",
+        "time": 22,
+        "_resourceType": "image",
+        "request": {
+          "method": "GET",
+          "url": "https://admin.cloudpulse.io/static/img/logo-mark.svg?v=46"
+        },
+        "response": {
+          "status": 200,
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "image/svg+xml"
+            }
+          ],
+          "content": {
+            "mimeType": "image/svg+xml",
+            "text": "/* static asset */"
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:01.645Z",
+        "time": 22,
+        "_resourceType": "image",
+        "request": {
+          "method": "GET",
+          "url": "https://admin.cloudpulse.io/static/img/avatar-placeholder.png?v=47"
+        },
+        "response": {
+          "status": 200,
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "image/png"
+            }
+          ],
+          "content": {
+            "mimeType": "image/png",
+            "text": "/* static asset */"
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:01.680Z",
+        "time": 22,
+        "_resourceType": "other",
+        "request": {
+          "method": "GET",
+          "url": "https://admin.cloudpulse.io/static/js/charts.chunk.js.map?v=48"
+        },
+        "response": {
+          "status": 200,
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "content": {
+            "mimeType": "application/json",
+            "text": "/* static asset */"
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:01.715Z",
+        "time": 22,
+        "_resourceType": "script",
+        "request": {
+          "method": "GET",
+          "url": "https://admin.cloudpulse.io/static/js/app.bundle.js?v=49"
+        },
+        "response": {
+          "status": 200,
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "application/javascript"
+            }
+          ],
+          "content": {
+            "mimeType": "application/javascript",
+            "text": "/* static asset */"
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:01.750Z",
+        "time": 18,
+        "request": {
+          "method": "POST",
+          "url": "https://api.segment.io/v1/t"
+        },
+        "response": {
+          "status": 204,
+          "content": {
+            "mimeType": "text/plain",
+            "text": ""
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:01.785Z",
+        "time": 22,
+        "_resourceType": "stylesheet",
+        "request": {
+          "method": "GET",
+          "url": "https://admin.cloudpulse.io/static/css/main.css?v=51"
+        },
+        "response": {
+          "status": 200,
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "text/css"
+            }
+          ],
+          "content": {
+            "mimeType": "text/css",
+            "text": "/* static asset */"
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:01.820Z",
+        "time": 22,
+        "_resourceType": "font",
+        "request": {
+          "method": "GET",
+          "url": "https://admin.cloudpulse.io/static/fonts/inter-var.woff2?v=52"
+        },
+        "response": {
+          "status": 200,
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "font/woff2"
+            }
+          ],
+          "content": {
+            "mimeType": "font/woff2",
+            "text": "/* static asset */"
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:01.855Z",
+        "time": 22,
+        "_resourceType": "image",
+        "request": {
+          "method": "GET",
+          "url": "https://admin.cloudpulse.io/static/img/logo-mark.svg?v=53"
+        },
+        "response": {
+          "status": 200,
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "image/svg+xml"
+            }
+          ],
+          "content": {
+            "mimeType": "image/svg+xml",
+            "text": "/* static asset */"
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:01.890Z",
+        "time": 9,
+        "request": {
+          "method": "OPTIONS",
+          "url": "https://admin.cloudpulse.io/api/v1/health"
+        },
+        "response": {
+          "status": 204,
+          "headers": [
+            {
+              "name": "Access-Control-Allow-Origin",
+              "value": "*"
+            }
+          ]
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:01.925Z",
+        "time": 18,
+        "request": {
+          "method": "POST",
+          "url": "https://px.ads.linkedin.com/collect/"
+        },
+        "response": {
+          "status": 204,
+          "content": {
+            "mimeType": "text/plain",
+            "text": ""
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:01.960Z",
+        "time": 22,
+        "_resourceType": "script",
+        "request": {
+          "method": "GET",
+          "url": "https://admin.cloudpulse.io/static/js/app.bundle.js?v=56"
+        },
+        "response": {
+          "status": 200,
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "application/javascript"
+            }
+          ],
+          "content": {
+            "mimeType": "application/javascript",
+            "text": "/* static asset */"
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:01.995Z",
+        "time": 22,
+        "_resourceType": "script",
+        "request": {
+          "method": "GET",
+          "url": "https://admin.cloudpulse.io/static/js/vendor.chunk.js?v=57"
+        },
+        "response": {
+          "status": 200,
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "application/javascript"
+            }
+          ],
+          "content": {
+            "mimeType": "application/javascript",
+            "text": "/* static asset */"
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:02.030Z",
+        "time": 22,
+        "_resourceType": "stylesheet",
+        "request": {
+          "method": "GET",
+          "url": "https://admin.cloudpulse.io/static/css/main.css?v=58"
+        },
+        "response": {
+          "status": 200,
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "text/css"
+            }
+          ],
+          "content": {
+            "mimeType": "text/css",
+            "text": "/* static asset */"
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:02.065Z",
+        "time": 22,
+        "_resourceType": "font",
+        "request": {
+          "method": "GET",
+          "url": "https://admin.cloudpulse.io/static/fonts/inter-var.woff2?v=59"
+        },
+        "response": {
+          "status": 200,
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "font/woff2"
+            }
+          ],
+          "content": {
+            "mimeType": "font/woff2",
+            "text": "/* static asset */"
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:02.100Z",
+        "time": 18,
+        "request": {
+          "method": "POST",
+          "url": "https://static.hotjar.com/c/hotjar-3321.js"
+        },
+        "response": {
+          "status": 204,
+          "content": {
+            "mimeType": "text/plain",
+            "text": ""
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:02.135Z",
+        "time": 22,
+        "_resourceType": "image",
+        "request": {
+          "method": "GET",
+          "url": "https://admin.cloudpulse.io/static/img/avatar-placeholder.png?v=61"
+        },
+        "response": {
+          "status": 200,
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "image/png"
+            }
+          ],
+          "content": {
+            "mimeType": "image/png",
+            "text": "/* static asset */"
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:02.170Z",
+        "time": 22,
+        "_resourceType": "other",
+        "request": {
+          "method": "GET",
+          "url": "https://admin.cloudpulse.io/static/js/charts.chunk.js.map?v=62"
+        },
+        "response": {
+          "status": 200,
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "content": {
+            "mimeType": "application/json",
+            "text": "/* static asset */"
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:02.205Z",
+        "time": 9,
+        "request": {
+          "method": "OPTIONS",
+          "url": "https://admin.cloudpulse.io/api/v1/health"
+        },
+        "response": {
+          "status": 204,
+          "headers": [
+            {
+              "name": "Access-Control-Allow-Origin",
+              "value": "*"
+            }
+          ]
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:02.240Z",
+        "time": 22,
+        "_resourceType": "script",
+        "request": {
+          "method": "GET",
+          "url": "https://admin.cloudpulse.io/static/js/vendor.chunk.js?v=64"
+        },
+        "response": {
+          "status": 200,
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "application/javascript"
+            }
+          ],
+          "content": {
+            "mimeType": "application/javascript",
+            "text": "/* static asset */"
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:02.275Z",
+        "time": 18,
+        "request": {
+          "method": "POST",
+          "url": "https://o45011.ingest.sentry.io/api/9912/envelope/"
+        },
+        "response": {
+          "status": 204,
+          "content": {
+            "mimeType": "text/plain",
+            "text": ""
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:02.310Z",
+        "time": 22,
+        "_resourceType": "font",
+        "request": {
+          "method": "GET",
+          "url": "https://admin.cloudpulse.io/static/fonts/inter-var.woff2?v=66"
+        },
+        "response": {
+          "status": 200,
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "font/woff2"
+            }
+          ],
+          "content": {
+            "mimeType": "font/woff2",
+            "text": "/* static asset */"
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:02.345Z",
+        "time": 22,
+        "_resourceType": "image",
+        "request": {
+          "method": "GET",
+          "url": "https://admin.cloudpulse.io/static/img/logo-mark.svg?v=67"
+        },
+        "response": {
+          "status": 200,
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "image/svg+xml"
+            }
+          ],
+          "content": {
+            "mimeType": "image/svg+xml",
+            "text": "/* static asset */"
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:02.380Z",
+        "time": 22,
+        "_resourceType": "image",
+        "request": {
+          "method": "GET",
+          "url": "https://admin.cloudpulse.io/static/img/avatar-placeholder.png?v=68"
+        },
+        "response": {
+          "status": 200,
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "image/png"
+            }
+          ],
+          "content": {
+            "mimeType": "image/png",
+            "text": "/* static asset */"
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:02.415Z",
+        "time": 22,
+        "_resourceType": "other",
+        "request": {
+          "method": "GET",
+          "url": "https://admin.cloudpulse.io/static/js/charts.chunk.js.map?v=69"
+        },
+        "response": {
+          "status": 200,
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "content": {
+            "mimeType": "application/json",
+            "text": "/* static asset */"
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:02.450Z",
+        "time": 18,
+        "request": {
+          "method": "POST",
+          "url": "https://browser-intake-datadoghq.com/api/v2/logs"
+        },
+        "response": {
+          "status": 204,
+          "content": {
+            "mimeType": "text/plain",
+            "text": ""
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:02.485Z",
+        "time": 22,
+        "_resourceType": "script",
+        "request": {
+          "method": "GET",
+          "url": "https://admin.cloudpulse.io/static/js/vendor.chunk.js?v=71"
+        },
+        "response": {
+          "status": 200,
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "application/javascript"
+            }
+          ],
+          "content": {
+            "mimeType": "application/javascript",
+            "text": "/* static asset */"
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:02.520Z",
+        "time": 9,
+        "request": {
+          "method": "OPTIONS",
+          "url": "https://admin.cloudpulse.io/api/v1/health"
+        },
+        "response": {
+          "status": 204,
+          "headers": [
+            {
+              "name": "Access-Control-Allow-Origin",
+              "value": "*"
+            }
+          ]
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:02.555Z",
+        "time": 22,
+        "_resourceType": "font",
+        "request": {
+          "method": "GET",
+          "url": "https://admin.cloudpulse.io/static/fonts/inter-var.woff2?v=73"
+        },
+        "response": {
+          "status": 200,
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "font/woff2"
+            }
+          ],
+          "content": {
+            "mimeType": "font/woff2",
+            "text": "/* static asset */"
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:02.590Z",
+        "time": 22,
+        "_resourceType": "image",
+        "request": {
+          "method": "GET",
+          "url": "https://admin.cloudpulse.io/static/img/logo-mark.svg?v=74"
+        },
+        "response": {
+          "status": 200,
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "image/svg+xml"
+            }
+          ],
+          "content": {
+            "mimeType": "image/svg+xml",
+            "text": "/* static asset */"
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:02.625Z",
+        "time": 18,
+        "request": {
+          "method": "POST",
+          "url": "https://api-js.mixpanel.com/track/"
+        },
+        "response": {
+          "status": 204,
+          "content": {
+            "mimeType": "text/plain",
+            "text": ""
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:02.660Z",
+        "time": 22,
+        "_resourceType": "other",
+        "request": {
+          "method": "GET",
+          "url": "https://admin.cloudpulse.io/static/js/charts.chunk.js.map?v=76"
+        },
+        "response": {
+          "status": 200,
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "content": {
+            "mimeType": "application/json",
+            "text": "/* static asset */"
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:02.695Z",
+        "time": 22,
+        "_resourceType": "script",
+        "request": {
+          "method": "GET",
+          "url": "https://admin.cloudpulse.io/static/js/app.bundle.js?v=77"
+        },
+        "response": {
+          "status": 200,
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "application/javascript"
+            }
+          ],
+          "content": {
+            "mimeType": "application/javascript",
+            "text": "/* static asset */"
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:02.730Z",
+        "time": 22,
+        "_resourceType": "script",
+        "request": {
+          "method": "GET",
+          "url": "https://admin.cloudpulse.io/static/js/vendor.chunk.js?v=78"
+        },
+        "response": {
+          "status": 200,
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "application/javascript"
+            }
+          ],
+          "content": {
+            "mimeType": "application/javascript",
+            "text": "/* static asset */"
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:02.765Z",
+        "time": 22,
+        "_resourceType": "stylesheet",
+        "request": {
+          "method": "GET",
+          "url": "https://admin.cloudpulse.io/static/css/main.css?v=79"
+        },
+        "response": {
+          "status": 200,
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "text/css"
+            }
+          ],
+          "content": {
+            "mimeType": "text/css",
+            "text": "/* static asset */"
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:02.800Z",
+        "time": 18,
+        "request": {
+          "method": "POST",
+          "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-99881122"
+        },
+        "response": {
+          "status": 204,
+          "content": {
+            "mimeType": "text/plain",
+            "text": ""
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:02.835Z",
+        "time": 9,
+        "request": {
+          "method": "OPTIONS",
+          "url": "https://admin.cloudpulse.io/api/v1/health"
+        },
+        "response": {
+          "status": 204,
+          "headers": [
+            {
+              "name": "Access-Control-Allow-Origin",
+              "value": "*"
+            }
+          ]
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:02.870Z",
+        "time": 22,
+        "_resourceType": "image",
+        "request": {
+          "method": "GET",
+          "url": "https://admin.cloudpulse.io/static/img/avatar-placeholder.png?v=82"
+        },
+        "response": {
+          "status": 200,
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "image/png"
+            }
+          ],
+          "content": {
+            "mimeType": "image/png",
+            "text": "/* static asset */"
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:02.905Z",
+        "time": 22,
+        "_resourceType": "other",
+        "request": {
+          "method": "GET",
+          "url": "https://admin.cloudpulse.io/static/js/charts.chunk.js.map?v=83"
+        },
+        "response": {
+          "status": 200,
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "content": {
+            "mimeType": "application/json",
+            "text": "/* static asset */"
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:02.940Z",
+        "time": 22,
+        "_resourceType": "script",
+        "request": {
+          "method": "GET",
+          "url": "https://admin.cloudpulse.io/static/js/app.bundle.js?v=84"
+        },
+        "response": {
+          "status": 200,
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "application/javascript"
+            }
+          ],
+          "content": {
+            "mimeType": "application/javascript",
+            "text": "/* static asset */"
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:02.975Z",
+        "time": 18,
+        "request": {
+          "method": "POST",
+          "url": "https://us.i.posthog.com/e/"
+        },
+        "response": {
+          "status": 204,
+          "content": {
+            "mimeType": "text/plain",
+            "text": ""
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:03.010Z",
+        "time": 22,
+        "_resourceType": "stylesheet",
+        "request": {
+          "method": "GET",
+          "url": "https://admin.cloudpulse.io/static/css/main.css?v=86"
+        },
+        "response": {
+          "status": 200,
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "text/css"
+            }
+          ],
+          "content": {
+            "mimeType": "text/css",
+            "text": "/* static asset */"
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:03.045Z",
+        "time": 22,
+        "_resourceType": "font",
+        "request": {
+          "method": "GET",
+          "url": "https://admin.cloudpulse.io/static/fonts/inter-var.woff2?v=87"
+        },
+        "response": {
+          "status": 200,
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "font/woff2"
+            }
+          ],
+          "content": {
+            "mimeType": "font/woff2",
+            "text": "/* static asset */"
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:03.080Z",
+        "time": 22,
+        "_resourceType": "image",
+        "request": {
+          "method": "GET",
+          "url": "https://admin.cloudpulse.io/static/img/logo-mark.svg?v=88"
+        },
+        "response": {
+          "status": 200,
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "image/svg+xml"
+            }
+          ],
+          "content": {
+            "mimeType": "image/svg+xml",
+            "text": "/* static asset */"
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:03.115Z",
+        "time": 22,
+        "_resourceType": "image",
+        "request": {
+          "method": "GET",
+          "url": "https://admin.cloudpulse.io/static/img/avatar-placeholder.png?v=89"
+        },
+        "response": {
+          "status": 200,
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "image/png"
+            }
+          ],
+          "content": {
+            "mimeType": "image/png",
+            "text": "/* static asset */"
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:03.150Z",
+        "time": 18,
+        "request": {
+          "method": "POST",
+          "url": "https://api.segment.io/v1/t"
+        },
+        "response": {
+          "status": 204,
+          "content": {
+            "mimeType": "text/plain",
+            "text": ""
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:03.185Z",
+        "time": 22,
+        "_resourceType": "script",
+        "request": {
+          "method": "GET",
+          "url": "https://admin.cloudpulse.io/static/js/app.bundle.js?v=91"
+        },
+        "response": {
+          "status": 200,
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "application/javascript"
+            }
+          ],
+          "content": {
+            "mimeType": "application/javascript",
+            "text": "/* static asset */"
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:03.220Z",
+        "time": 22,
+        "_resourceType": "script",
+        "request": {
+          "method": "GET",
+          "url": "https://admin.cloudpulse.io/static/js/vendor.chunk.js?v=92"
+        },
+        "response": {
+          "status": 200,
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "application/javascript"
+            }
+          ],
+          "content": {
+            "mimeType": "application/javascript",
+            "text": "/* static asset */"
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:03.255Z",
+        "time": 22,
+        "_resourceType": "stylesheet",
+        "request": {
+          "method": "GET",
+          "url": "https://admin.cloudpulse.io/static/css/main.css?v=93"
+        },
+        "response": {
+          "status": 200,
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "text/css"
+            }
+          ],
+          "content": {
+            "mimeType": "text/css",
+            "text": "/* static asset */"
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:03.290Z",
+        "time": 22,
+        "_resourceType": "font",
+        "request": {
+          "method": "GET",
+          "url": "https://admin.cloudpulse.io/static/fonts/inter-var.woff2?v=94"
+        },
+        "response": {
+          "status": 200,
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "font/woff2"
+            }
+          ],
+          "content": {
+            "mimeType": "font/woff2",
+            "text": "/* static asset */"
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:03.325Z",
+        "time": 18,
+        "request": {
+          "method": "POST",
+          "url": "https://px.ads.linkedin.com/collect/"
+        },
+        "response": {
+          "status": 204,
+          "content": {
+            "mimeType": "text/plain",
+            "text": ""
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:03.360Z",
+        "time": 22,
+        "_resourceType": "image",
+        "request": {
+          "method": "GET",
+          "url": "https://admin.cloudpulse.io/static/img/avatar-placeholder.png?v=96"
+        },
+        "response": {
+          "status": 200,
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "image/png"
+            }
+          ],
+          "content": {
+            "mimeType": "image/png",
+            "text": "/* static asset */"
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:03.395Z",
+        "time": 22,
+        "_resourceType": "other",
+        "request": {
+          "method": "GET",
+          "url": "https://admin.cloudpulse.io/static/js/charts.chunk.js.map?v=97"
+        },
+        "response": {
+          "status": 200,
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "content": {
+            "mimeType": "application/json",
+            "text": "/* static asset */"
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:03.430Z",
+        "time": 22,
+        "_resourceType": "script",
+        "request": {
+          "method": "GET",
+          "url": "https://admin.cloudpulse.io/static/js/app.bundle.js?v=98"
+        },
+        "response": {
+          "status": 200,
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "application/javascript"
+            }
+          ],
+          "content": {
+            "mimeType": "application/javascript",
+            "text": "/* static asset */"
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:03.465Z",
+        "time": 9,
+        "request": {
+          "method": "OPTIONS",
+          "url": "https://admin.cloudpulse.io/api/v1/health"
+        },
+        "response": {
+          "status": 204,
+          "headers": [
+            {
+              "name": "Access-Control-Allow-Origin",
+              "value": "*"
+            }
+          ]
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:03.500Z",
+        "time": 18,
+        "request": {
+          "method": "POST",
+          "url": "https://static.hotjar.com/c/hotjar-3321.js"
+        },
+        "response": {
+          "status": 204,
+          "content": {
+            "mimeType": "text/plain",
+            "text": ""
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:03.535Z",
+        "time": 22,
+        "_resourceType": "font",
+        "request": {
+          "method": "GET",
+          "url": "https://admin.cloudpulse.io/static/fonts/inter-var.woff2?v=101"
+        },
+        "response": {
+          "status": 200,
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "font/woff2"
+            }
+          ],
+          "content": {
+            "mimeType": "font/woff2",
+            "text": "/* static asset */"
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:03.570Z",
+        "time": 22,
+        "_resourceType": "image",
+        "request": {
+          "method": "GET",
+          "url": "https://admin.cloudpulse.io/static/img/logo-mark.svg?v=102"
+        },
+        "response": {
+          "status": 200,
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "image/svg+xml"
+            }
+          ],
+          "content": {
+            "mimeType": "image/svg+xml",
+            "text": "/* static asset */"
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:03.605Z",
+        "time": 22,
+        "_resourceType": "image",
+        "request": {
+          "method": "GET",
+          "url": "https://admin.cloudpulse.io/static/img/avatar-placeholder.png?v=103"
+        },
+        "response": {
+          "status": 200,
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "image/png"
+            }
+          ],
+          "content": {
+            "mimeType": "image/png",
+            "text": "/* static asset */"
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:03.640Z",
+        "time": 22,
+        "_resourceType": "other",
+        "request": {
+          "method": "GET",
+          "url": "https://admin.cloudpulse.io/static/js/charts.chunk.js.map?v=104"
+        },
+        "response": {
+          "status": 200,
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "content": {
+            "mimeType": "application/json",
+            "text": "/* static asset */"
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:03.675Z",
+        "time": 18,
+        "request": {
+          "method": "POST",
+          "url": "https://o45011.ingest.sentry.io/api/9912/envelope/"
+        },
+        "response": {
+          "status": 204,
+          "content": {
+            "mimeType": "text/plain",
+            "text": ""
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:03.710Z",
+        "time": 22,
+        "_resourceType": "script",
+        "request": {
+          "method": "GET",
+          "url": "https://admin.cloudpulse.io/static/js/vendor.chunk.js?v=106"
+        },
+        "response": {
+          "status": 200,
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "application/javascript"
+            }
+          ],
+          "content": {
+            "mimeType": "application/javascript",
+            "text": "/* static asset */"
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:03.745Z",
+        "time": 22,
+        "_resourceType": "stylesheet",
+        "request": {
+          "method": "GET",
+          "url": "https://admin.cloudpulse.io/static/css/main.css?v=107"
+        },
+        "response": {
+          "status": 200,
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "text/css"
+            }
+          ],
+          "content": {
+            "mimeType": "text/css",
+            "text": "/* static asset */"
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:03.780Z",
+        "time": 9,
+        "request": {
+          "method": "OPTIONS",
+          "url": "https://admin.cloudpulse.io/api/v1/health"
+        },
+        "response": {
+          "status": 204,
+          "headers": [
+            {
+              "name": "Access-Control-Allow-Origin",
+              "value": "*"
+            }
+          ]
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:03.815Z",
+        "time": 22,
+        "_resourceType": "image",
+        "request": {
+          "method": "GET",
+          "url": "https://admin.cloudpulse.io/static/img/logo-mark.svg?v=109"
+        },
+        "response": {
+          "status": 200,
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "image/svg+xml"
+            }
+          ],
+          "content": {
+            "mimeType": "image/svg+xml",
+            "text": "/* static asset */"
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:03.850Z",
+        "time": 18,
+        "request": {
+          "method": "POST",
+          "url": "https://browser-intake-datadoghq.com/api/v2/logs"
+        },
+        "response": {
+          "status": 204,
+          "content": {
+            "mimeType": "text/plain",
+            "text": ""
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:03.885Z",
+        "time": 22,
+        "_resourceType": "other",
+        "request": {
+          "method": "GET",
+          "url": "https://admin.cloudpulse.io/static/js/charts.chunk.js.map?v=111"
+        },
+        "response": {
+          "status": 200,
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "content": {
+            "mimeType": "application/json",
+            "text": "/* static asset */"
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:03.920Z",
+        "time": 22,
+        "_resourceType": "script",
+        "request": {
+          "method": "GET",
+          "url": "https://admin.cloudpulse.io/static/js/app.bundle.js?v=112"
+        },
+        "response": {
+          "status": 200,
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "application/javascript"
+            }
+          ],
+          "content": {
+            "mimeType": "application/javascript",
+            "text": "/* static asset */"
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:03.955Z",
+        "time": 22,
+        "_resourceType": "script",
+        "request": {
+          "method": "GET",
+          "url": "https://admin.cloudpulse.io/static/js/vendor.chunk.js?v=113"
+        },
+        "response": {
+          "status": 200,
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "application/javascript"
+            }
+          ],
+          "content": {
+            "mimeType": "application/javascript",
+            "text": "/* static asset */"
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:03.990Z",
+        "time": 22,
+        "_resourceType": "stylesheet",
+        "request": {
+          "method": "GET",
+          "url": "https://admin.cloudpulse.io/static/css/main.css?v=114"
+        },
+        "response": {
+          "status": 200,
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "text/css"
+            }
+          ],
+          "content": {
+            "mimeType": "text/css",
+            "text": "/* static asset */"
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:04.025Z",
+        "time": 18,
+        "request": {
+          "method": "POST",
+          "url": "https://api-js.mixpanel.com/track/"
+        },
+        "response": {
+          "status": 204,
+          "content": {
+            "mimeType": "text/plain",
+            "text": ""
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:04.060Z",
+        "time": 22,
+        "_resourceType": "image",
+        "request": {
+          "method": "GET",
+          "url": "https://admin.cloudpulse.io/static/img/logo-mark.svg?v=116"
+        },
+        "response": {
+          "status": 200,
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "image/svg+xml"
+            }
+          ],
+          "content": {
+            "mimeType": "image/svg+xml",
+            "text": "/* static asset */"
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:04.095Z",
+        "time": 9,
+        "request": {
+          "method": "OPTIONS",
+          "url": "https://admin.cloudpulse.io/api/v1/health"
+        },
+        "response": {
+          "status": 204,
+          "headers": [
+            {
+              "name": "Access-Control-Allow-Origin",
+              "value": "*"
+            }
+          ]
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:04.130Z",
+        "time": 22,
+        "_resourceType": "other",
+        "request": {
+          "method": "GET",
+          "url": "https://admin.cloudpulse.io/static/js/charts.chunk.js.map?v=118"
+        },
+        "response": {
+          "status": 200,
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "content": {
+            "mimeType": "application/json",
+            "text": "/* static asset */"
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:04.165Z",
+        "time": 22,
+        "_resourceType": "script",
+        "request": {
+          "method": "GET",
+          "url": "https://admin.cloudpulse.io/static/js/app.bundle.js?v=119"
+        },
+        "response": {
+          "status": 200,
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "application/javascript"
+            }
+          ],
+          "content": {
+            "mimeType": "application/javascript",
+            "text": "/* static asset */"
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:04.200Z",
+        "time": 18,
+        "request": {
+          "method": "POST",
+          "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-99881122"
+        },
+        "response": {
+          "status": 204,
+          "content": {
+            "mimeType": "text/plain",
+            "text": ""
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:04.235Z",
+        "time": 22,
+        "_resourceType": "stylesheet",
+        "request": {
+          "method": "GET",
+          "url": "https://admin.cloudpulse.io/static/css/main.css?v=121"
+        },
+        "response": {
+          "status": 200,
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "text/css"
+            }
+          ],
+          "content": {
+            "mimeType": "text/css",
+            "text": "/* static asset */"
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:04.270Z",
+        "time": 22,
+        "_resourceType": "font",
+        "request": {
+          "method": "GET",
+          "url": "https://admin.cloudpulse.io/static/fonts/inter-var.woff2?v=122"
+        },
+        "response": {
+          "status": 200,
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "font/woff2"
+            }
+          ],
+          "content": {
+            "mimeType": "font/woff2",
+            "text": "/* static asset */"
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:04.305Z",
+        "time": 22,
+        "_resourceType": "image",
+        "request": {
+          "method": "GET",
+          "url": "https://admin.cloudpulse.io/static/img/logo-mark.svg?v=123"
+        },
+        "response": {
+          "status": 200,
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "image/svg+xml"
+            }
+          ],
+          "content": {
+            "mimeType": "image/svg+xml",
+            "text": "/* static asset */"
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:04.340Z",
+        "time": 22,
+        "_resourceType": "image",
+        "request": {
+          "method": "GET",
+          "url": "https://admin.cloudpulse.io/static/img/avatar-placeholder.png?v=124"
+        },
+        "response": {
+          "status": 200,
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "image/png"
+            }
+          ],
+          "content": {
+            "mimeType": "image/png",
+            "text": "/* static asset */"
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:06.000Z",
+        "time": 118,
+        "request": {
+          "method": "POST",
+          "url": "https://admin.cloudpulse.io/oauth/token",
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "postData": {
+            "mimeType": "application/json",
+            "text": "{\"grant_type\":\"refresh_token\",\"client_id\":\"admin_console_web\",\"refresh_token\":\"rt_live_8812aa99bb44\"}"
+          }
+        },
+        "response": {
+          "status": 200,
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "content": {
+            "mimeType": "application/json",
+            "text": "{\"access_token\":\"eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJhZG1pbl8xMSIsInNjb3BlIjoiYWRtaW46d3JpdGUifQ.sigSaaSAdmin99887766\",\"refresh_token\":\"rt_live_rotated_0021\",\"expires_in\":3600,\"token_type\":\"Bearer\"}"
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:06.500Z",
+        "time": 74,
+        "request": {
+          "method": "GET",
+          "url": "https://admin.cloudpulse.io/api/v2/workspaces",
+          "headers": [
+            {
+              "name": "Authorization",
+              "value": "Bearer eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJhZG1pbl8xMSIsInNjb3BlIjoiYWRtaW46d3JpdGUifQ.sigSaaSAdmin99887766"
+            }
+          ]
+        },
+        "response": {
+          "status": 200,
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "content": {
+            "mimeType": "application/json",
+            "text": "{\"workspaces\":[{\"id\":\"ws_771a\",\"name\":\"Platform Core\",\"plan\":\"ENTERPRISE\",\"seatsLimit\":50},{\"id\":\"ws_204b\",\"name\":\"QA Sandbox\",\"plan\":\"TEAM\",\"seatsLimit\":10}]}"
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:07.100Z",
+        "time": 61,
+        "request": {
+          "method": "GET",
+          "url": "https://admin.cloudpulse.io/api/v2/workspaces/ws_771a/members",
+          "headers": [
+            {
+              "name": "Authorization",
+              "value": "Bearer eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJhZG1pbl8xMSIsInNjb3BlIjoiYWRtaW46d3JpdGUifQ.sigSaaSAdmin99887766"
+            }
+          ]
+        },
+        "response": {
+          "status": 200,
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "content": {
+            "mimeType": "application/json",
+            "text": "{\"members\":[{\"id\":\"usr_901\",\"role\":\"OWNER\",\"active\":true},{\"id\":\"usr_902\",\"role\":\"ADMIN\",\"active\":true}]}"
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:07.500Z",
+        "time": 18,
+        "request": {
+          "method": "POST",
+          "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-99881122"
+        },
+        "response": {
+          "status": 204,
+          "content": {
+            "mimeType": "text/plain",
+            "text": ""
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:07.535Z",
+        "time": 22,
+        "_resourceType": "script",
+        "request": {
+          "method": "GET",
+          "url": "https://admin.cloudpulse.io/static/js/vendor.chunk.js?v=1"
+        },
+        "response": {
+          "status": 200,
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "application/javascript"
+            }
+          ],
+          "content": {
+            "mimeType": "application/javascript",
+            "text": "/* static asset */"
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:07.570Z",
+        "time": 22,
+        "_resourceType": "stylesheet",
+        "request": {
+          "method": "GET",
+          "url": "https://admin.cloudpulse.io/static/css/main.css?v=2"
+        },
+        "response": {
+          "status": 200,
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "text/css"
+            }
+          ],
+          "content": {
+            "mimeType": "text/css",
+            "text": "/* static asset */"
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:07.605Z",
+        "time": 22,
+        "_resourceType": "font",
+        "request": {
+          "method": "GET",
+          "url": "https://admin.cloudpulse.io/static/fonts/inter-var.woff2?v=3"
+        },
+        "response": {
+          "status": 200,
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "font/woff2"
+            }
+          ],
+          "content": {
+            "mimeType": "font/woff2",
+            "text": "/* static asset */"
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:07.640Z",
+        "time": 22,
+        "_resourceType": "image",
+        "request": {
+          "method": "GET",
+          "url": "https://admin.cloudpulse.io/static/img/logo-mark.svg?v=4"
+        },
+        "response": {
+          "status": 200,
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "image/svg+xml"
+            }
+          ],
+          "content": {
+            "mimeType": "image/svg+xml",
+            "text": "/* static asset */"
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:07.675Z",
+        "time": 18,
+        "request": {
+          "method": "POST",
+          "url": "https://us.i.posthog.com/e/"
+        },
+        "response": {
+          "status": 204,
+          "content": {
+            "mimeType": "text/plain",
+            "text": ""
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:07.710Z",
+        "time": 22,
+        "_resourceType": "other",
+        "request": {
+          "method": "GET",
+          "url": "https://admin.cloudpulse.io/static/js/charts.chunk.js.map?v=6"
+        },
+        "response": {
+          "status": 200,
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "content": {
+            "mimeType": "application/json",
+            "text": "/* static asset */"
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:07.745Z",
+        "time": 22,
+        "_resourceType": "script",
+        "request": {
+          "method": "GET",
+          "url": "https://admin.cloudpulse.io/static/js/app.bundle.js?v=7"
+        },
+        "response": {
+          "status": 200,
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "application/javascript"
+            }
+          ],
+          "content": {
+            "mimeType": "application/javascript",
+            "text": "/* static asset */"
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:07.780Z",
+        "time": 22,
+        "_resourceType": "script",
+        "request": {
+          "method": "GET",
+          "url": "https://admin.cloudpulse.io/static/js/vendor.chunk.js?v=8"
+        },
+        "response": {
+          "status": 200,
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "application/javascript"
+            }
+          ],
+          "content": {
+            "mimeType": "application/javascript",
+            "text": "/* static asset */"
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:07.815Z",
+        "time": 9,
+        "request": {
+          "method": "OPTIONS",
+          "url": "https://admin.cloudpulse.io/api/v1/health"
+        },
+        "response": {
+          "status": 204,
+          "headers": [
+            {
+              "name": "Access-Control-Allow-Origin",
+              "value": "*"
+            }
+          ]
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:07.850Z",
+        "time": 18,
+        "request": {
+          "method": "POST",
+          "url": "https://api.segment.io/v1/t"
+        },
+        "response": {
+          "status": 204,
+          "content": {
+            "mimeType": "text/plain",
+            "text": ""
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:07.885Z",
+        "time": 22,
+        "_resourceType": "image",
+        "request": {
+          "method": "GET",
+          "url": "https://admin.cloudpulse.io/static/img/logo-mark.svg?v=11"
+        },
+        "response": {
+          "status": 200,
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "image/svg+xml"
+            }
+          ],
+          "content": {
+            "mimeType": "image/svg+xml",
+            "text": "/* static asset */"
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:07.920Z",
+        "time": 22,
+        "_resourceType": "image",
+        "request": {
+          "method": "GET",
+          "url": "https://admin.cloudpulse.io/static/img/avatar-placeholder.png?v=12"
+        },
+        "response": {
+          "status": 200,
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "image/png"
+            }
+          ],
+          "content": {
+            "mimeType": "image/png",
+            "text": "/* static asset */"
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:07.955Z",
+        "time": 22,
+        "_resourceType": "other",
+        "request": {
+          "method": "GET",
+          "url": "https://admin.cloudpulse.io/static/js/charts.chunk.js.map?v=13"
+        },
+        "response": {
+          "status": 200,
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "content": {
+            "mimeType": "application/json",
+            "text": "/* static asset */"
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:07.990Z",
+        "time": 22,
+        "_resourceType": "script",
+        "request": {
+          "method": "GET",
+          "url": "https://admin.cloudpulse.io/static/js/app.bundle.js?v=14"
+        },
+        "response": {
+          "status": 200,
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "application/javascript"
+            }
+          ],
+          "content": {
+            "mimeType": "application/javascript",
+            "text": "/* static asset */"
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:08.025Z",
+        "time": 18,
+        "request": {
+          "method": "POST",
+          "url": "https://px.ads.linkedin.com/collect/"
+        },
+        "response": {
+          "status": 204,
+          "content": {
+            "mimeType": "text/plain",
+            "text": ""
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:08.060Z",
+        "time": 22,
+        "_resourceType": "stylesheet",
+        "request": {
+          "method": "GET",
+          "url": "https://admin.cloudpulse.io/static/css/main.css?v=16"
+        },
+        "response": {
+          "status": 200,
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "text/css"
+            }
+          ],
+          "content": {
+            "mimeType": "text/css",
+            "text": "/* static asset */"
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:08.095Z",
+        "time": 22,
+        "_resourceType": "font",
+        "request": {
+          "method": "GET",
+          "url": "https://admin.cloudpulse.io/static/fonts/inter-var.woff2?v=17"
+        },
+        "response": {
+          "status": 200,
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "font/woff2"
+            }
+          ],
+          "content": {
+            "mimeType": "font/woff2",
+            "text": "/* static asset */"
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:08.130Z",
+        "time": 9,
+        "request": {
+          "method": "OPTIONS",
+          "url": "https://admin.cloudpulse.io/api/v1/health"
+        },
+        "response": {
+          "status": 204,
+          "headers": [
+            {
+              "name": "Access-Control-Allow-Origin",
+              "value": "*"
+            }
+          ]
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:08.165Z",
+        "time": 22,
+        "_resourceType": "image",
+        "request": {
+          "method": "GET",
+          "url": "https://admin.cloudpulse.io/static/img/avatar-placeholder.png?v=19"
+        },
+        "response": {
+          "status": 200,
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "image/png"
+            }
+          ],
+          "content": {
+            "mimeType": "image/png",
+            "text": "/* static asset */"
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:08.200Z",
+        "time": 18,
+        "request": {
+          "method": "POST",
+          "url": "https://static.hotjar.com/c/hotjar-3321.js"
+        },
+        "response": {
+          "status": 204,
+          "content": {
+            "mimeType": "text/plain",
+            "text": ""
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:08.235Z",
+        "time": 22,
+        "_resourceType": "script",
+        "request": {
+          "method": "GET",
+          "url": "https://admin.cloudpulse.io/static/js/app.bundle.js?v=21"
+        },
+        "response": {
+          "status": 200,
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "application/javascript"
+            }
+          ],
+          "content": {
+            "mimeType": "application/javascript",
+            "text": "/* static asset */"
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:08.270Z",
+        "time": 22,
+        "_resourceType": "script",
+        "request": {
+          "method": "GET",
+          "url": "https://admin.cloudpulse.io/static/js/vendor.chunk.js?v=22"
+        },
+        "response": {
+          "status": 200,
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "application/javascript"
+            }
+          ],
+          "content": {
+            "mimeType": "application/javascript",
+            "text": "/* static asset */"
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:08.305Z",
+        "time": 22,
+        "_resourceType": "stylesheet",
+        "request": {
+          "method": "GET",
+          "url": "https://admin.cloudpulse.io/static/css/main.css?v=23"
+        },
+        "response": {
+          "status": 200,
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "text/css"
+            }
+          ],
+          "content": {
+            "mimeType": "text/css",
+            "text": "/* static asset */"
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:08.340Z",
+        "time": 22,
+        "_resourceType": "font",
+        "request": {
+          "method": "GET",
+          "url": "https://admin.cloudpulse.io/static/fonts/inter-var.woff2?v=24"
+        },
+        "response": {
+          "status": 200,
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "font/woff2"
+            }
+          ],
+          "content": {
+            "mimeType": "font/woff2",
+            "text": "/* static asset */"
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:08.375Z",
+        "time": 18,
+        "request": {
+          "method": "POST",
+          "url": "https://o45011.ingest.sentry.io/api/9912/envelope/"
+        },
+        "response": {
+          "status": 204,
+          "content": {
+            "mimeType": "text/plain",
+            "text": ""
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:08.410Z",
+        "time": 22,
+        "_resourceType": "image",
+        "request": {
+          "method": "GET",
+          "url": "https://admin.cloudpulse.io/static/img/avatar-placeholder.png?v=26"
+        },
+        "response": {
+          "status": 200,
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "image/png"
+            }
+          ],
+          "content": {
+            "mimeType": "image/png",
+            "text": "/* static asset */"
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:08.445Z",
+        "time": 9,
+        "request": {
+          "method": "OPTIONS",
+          "url": "https://admin.cloudpulse.io/api/v1/health"
+        },
+        "response": {
+          "status": 204,
+          "headers": [
+            {
+              "name": "Access-Control-Allow-Origin",
+              "value": "*"
+            }
+          ]
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:08.480Z",
+        "time": 22,
+        "_resourceType": "script",
+        "request": {
+          "method": "GET",
+          "url": "https://admin.cloudpulse.io/static/js/app.bundle.js?v=28"
+        },
+        "response": {
+          "status": 200,
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "application/javascript"
+            }
+          ],
+          "content": {
+            "mimeType": "application/javascript",
+            "text": "/* static asset */"
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:08.515Z",
+        "time": 22,
+        "_resourceType": "script",
+        "request": {
+          "method": "GET",
+          "url": "https://admin.cloudpulse.io/static/js/vendor.chunk.js?v=29"
+        },
+        "response": {
+          "status": 200,
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "application/javascript"
+            }
+          ],
+          "content": {
+            "mimeType": "application/javascript",
+            "text": "/* static asset */"
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:08.550Z",
+        "time": 18,
+        "request": {
+          "method": "POST",
+          "url": "https://browser-intake-datadoghq.com/api/v2/logs"
+        },
+        "response": {
+          "status": 204,
+          "content": {
+            "mimeType": "text/plain",
+            "text": ""
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:08.585Z",
+        "time": 22,
+        "_resourceType": "font",
+        "request": {
+          "method": "GET",
+          "url": "https://admin.cloudpulse.io/static/fonts/inter-var.woff2?v=31"
+        },
+        "response": {
+          "status": 200,
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "font/woff2"
+            }
+          ],
+          "content": {
+            "mimeType": "font/woff2",
+            "text": "/* static asset */"
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:08.620Z",
+        "time": 22,
+        "_resourceType": "image",
+        "request": {
+          "method": "GET",
+          "url": "https://admin.cloudpulse.io/static/img/logo-mark.svg?v=32"
+        },
+        "response": {
+          "status": 200,
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "image/svg+xml"
+            }
+          ],
+          "content": {
+            "mimeType": "image/svg+xml",
+            "text": "/* static asset */"
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:08.655Z",
+        "time": 22,
+        "_resourceType": "image",
+        "request": {
+          "method": "GET",
+          "url": "https://admin.cloudpulse.io/static/img/avatar-placeholder.png?v=33"
+        },
+        "response": {
+          "status": 200,
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "image/png"
+            }
+          ],
+          "content": {
+            "mimeType": "image/png",
+            "text": "/* static asset */"
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:08.690Z",
+        "time": 22,
+        "_resourceType": "other",
+        "request": {
+          "method": "GET",
+          "url": "https://admin.cloudpulse.io/static/js/charts.chunk.js.map?v=34"
+        },
+        "response": {
+          "status": 200,
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "content": {
+            "mimeType": "application/json",
+            "text": "/* static asset */"
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:08.725Z",
+        "time": 18,
+        "request": {
+          "method": "POST",
+          "url": "https://api-js.mixpanel.com/track/"
+        },
+        "response": {
+          "status": 204,
+          "content": {
+            "mimeType": "text/plain",
+            "text": ""
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:08.760Z",
+        "time": 9,
+        "request": {
+          "method": "OPTIONS",
+          "url": "https://admin.cloudpulse.io/api/v1/health"
+        },
+        "response": {
+          "status": 204,
+          "headers": [
+            {
+              "name": "Access-Control-Allow-Origin",
+              "value": "*"
+            }
+          ]
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:08.795Z",
+        "time": 22,
+        "_resourceType": "stylesheet",
+        "request": {
+          "method": "GET",
+          "url": "https://admin.cloudpulse.io/static/css/main.css?v=37"
+        },
+        "response": {
+          "status": 200,
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "text/css"
+            }
+          ],
+          "content": {
+            "mimeType": "text/css",
+            "text": "/* static asset */"
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:08.830Z",
+        "time": 22,
+        "_resourceType": "font",
+        "request": {
+          "method": "GET",
+          "url": "https://admin.cloudpulse.io/static/fonts/inter-var.woff2?v=38"
+        },
+        "response": {
+          "status": 200,
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "font/woff2"
+            }
+          ],
+          "content": {
+            "mimeType": "font/woff2",
+            "text": "/* static asset */"
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:08.865Z",
+        "time": 22,
+        "_resourceType": "image",
+        "request": {
+          "method": "GET",
+          "url": "https://admin.cloudpulse.io/static/img/logo-mark.svg?v=39"
+        },
+        "response": {
+          "status": 200,
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "image/svg+xml"
+            }
+          ],
+          "content": {
+            "mimeType": "image/svg+xml",
+            "text": "/* static asset */"
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:08.900Z",
+        "time": 18,
+        "request": {
+          "method": "POST",
+          "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-99881122"
+        },
+        "response": {
+          "status": 204,
+          "content": {
+            "mimeType": "text/plain",
+            "text": ""
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:08.935Z",
+        "time": 22,
+        "_resourceType": "other",
+        "request": {
+          "method": "GET",
+          "url": "https://admin.cloudpulse.io/static/js/charts.chunk.js.map?v=41"
+        },
+        "response": {
+          "status": 200,
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "content": {
+            "mimeType": "application/json",
+            "text": "/* static asset */"
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:08.970Z",
+        "time": 22,
+        "_resourceType": "script",
+        "request": {
+          "method": "GET",
+          "url": "https://admin.cloudpulse.io/static/js/app.bundle.js?v=42"
+        },
+        "response": {
+          "status": 200,
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "application/javascript"
+            }
+          ],
+          "content": {
+            "mimeType": "application/javascript",
+            "text": "/* static asset */"
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:09.005Z",
+        "time": 22,
+        "_resourceType": "script",
+        "request": {
+          "method": "GET",
+          "url": "https://admin.cloudpulse.io/static/js/vendor.chunk.js?v=43"
+        },
+        "response": {
+          "status": 200,
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "application/javascript"
+            }
+          ],
+          "content": {
+            "mimeType": "application/javascript",
+            "text": "/* static asset */"
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:09.040Z",
+        "time": 22,
+        "_resourceType": "stylesheet",
+        "request": {
+          "method": "GET",
+          "url": "https://admin.cloudpulse.io/static/css/main.css?v=44"
+        },
+        "response": {
+          "status": 200,
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "text/css"
+            }
+          ],
+          "content": {
+            "mimeType": "text/css",
+            "text": "/* static asset */"
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:09.075Z",
+        "time": 18,
+        "request": {
+          "method": "POST",
+          "url": "https://us.i.posthog.com/e/"
+        },
+        "response": {
+          "status": 204,
+          "content": {
+            "mimeType": "text/plain",
+            "text": ""
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:09.110Z",
+        "time": 22,
+        "_resourceType": "image",
+        "request": {
+          "method": "GET",
+          "url": "https://admin.cloudpulse.io/static/img/logo-mark.svg?v=46"
+        },
+        "response": {
+          "status": 200,
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "image/svg+xml"
+            }
+          ],
+          "content": {
+            "mimeType": "image/svg+xml",
+            "text": "/* static asset */"
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:09.145Z",
+        "time": 22,
+        "_resourceType": "image",
+        "request": {
+          "method": "GET",
+          "url": "https://admin.cloudpulse.io/static/img/avatar-placeholder.png?v=47"
+        },
+        "response": {
+          "status": 200,
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "image/png"
+            }
+          ],
+          "content": {
+            "mimeType": "image/png",
+            "text": "/* static asset */"
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:09.180Z",
+        "time": 22,
+        "_resourceType": "other",
+        "request": {
+          "method": "GET",
+          "url": "https://admin.cloudpulse.io/static/js/charts.chunk.js.map?v=48"
+        },
+        "response": {
+          "status": 200,
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "content": {
+            "mimeType": "application/json",
+            "text": "/* static asset */"
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:09.215Z",
+        "time": 22,
+        "_resourceType": "script",
+        "request": {
+          "method": "GET",
+          "url": "https://admin.cloudpulse.io/static/js/app.bundle.js?v=49"
+        },
+        "response": {
+          "status": 200,
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "application/javascript"
+            }
+          ],
+          "content": {
+            "mimeType": "application/javascript",
+            "text": "/* static asset */"
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:09.250Z",
+        "time": 18,
+        "request": {
+          "method": "POST",
+          "url": "https://api.segment.io/v1/t"
+        },
+        "response": {
+          "status": 204,
+          "content": {
+            "mimeType": "text/plain",
+            "text": ""
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:09.285Z",
+        "time": 22,
+        "_resourceType": "stylesheet",
+        "request": {
+          "method": "GET",
+          "url": "https://admin.cloudpulse.io/static/css/main.css?v=51"
+        },
+        "response": {
+          "status": 200,
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "text/css"
+            }
+          ],
+          "content": {
+            "mimeType": "text/css",
+            "text": "/* static asset */"
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:09.320Z",
+        "time": 22,
+        "_resourceType": "font",
+        "request": {
+          "method": "GET",
+          "url": "https://admin.cloudpulse.io/static/fonts/inter-var.woff2?v=52"
+        },
+        "response": {
+          "status": 200,
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "font/woff2"
+            }
+          ],
+          "content": {
+            "mimeType": "font/woff2",
+            "text": "/* static asset */"
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:09.355Z",
+        "time": 22,
+        "_resourceType": "image",
+        "request": {
+          "method": "GET",
+          "url": "https://admin.cloudpulse.io/static/img/logo-mark.svg?v=53"
+        },
+        "response": {
+          "status": 200,
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "image/svg+xml"
+            }
+          ],
+          "content": {
+            "mimeType": "image/svg+xml",
+            "text": "/* static asset */"
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:09.390Z",
+        "time": 9,
+        "request": {
+          "method": "OPTIONS",
+          "url": "https://admin.cloudpulse.io/api/v1/health"
+        },
+        "response": {
+          "status": 204,
+          "headers": [
+            {
+              "name": "Access-Control-Allow-Origin",
+              "value": "*"
+            }
+          ]
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:09.425Z",
+        "time": 18,
+        "request": {
+          "method": "POST",
+          "url": "https://px.ads.linkedin.com/collect/"
+        },
+        "response": {
+          "status": 204,
+          "content": {
+            "mimeType": "text/plain",
+            "text": ""
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:09.460Z",
+        "time": 22,
+        "_resourceType": "script",
+        "request": {
+          "method": "GET",
+          "url": "https://admin.cloudpulse.io/static/js/app.bundle.js?v=56"
+        },
+        "response": {
+          "status": 200,
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "application/javascript"
+            }
+          ],
+          "content": {
+            "mimeType": "application/javascript",
+            "text": "/* static asset */"
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:09.495Z",
+        "time": 22,
+        "_resourceType": "script",
+        "request": {
+          "method": "GET",
+          "url": "https://admin.cloudpulse.io/static/js/vendor.chunk.js?v=57"
+        },
+        "response": {
+          "status": 200,
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "application/javascript"
+            }
+          ],
+          "content": {
+            "mimeType": "application/javascript",
+            "text": "/* static asset */"
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:09.530Z",
+        "time": 22,
+        "_resourceType": "stylesheet",
+        "request": {
+          "method": "GET",
+          "url": "https://admin.cloudpulse.io/static/css/main.css?v=58"
+        },
+        "response": {
+          "status": 200,
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "text/css"
+            }
+          ],
+          "content": {
+            "mimeType": "text/css",
+            "text": "/* static asset */"
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:09.565Z",
+        "time": 22,
+        "_resourceType": "font",
+        "request": {
+          "method": "GET",
+          "url": "https://admin.cloudpulse.io/static/fonts/inter-var.woff2?v=59"
+        },
+        "response": {
+          "status": 200,
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "font/woff2"
+            }
+          ],
+          "content": {
+            "mimeType": "font/woff2",
+            "text": "/* static asset */"
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:09.600Z",
+        "time": 18,
+        "request": {
+          "method": "POST",
+          "url": "https://static.hotjar.com/c/hotjar-3321.js"
+        },
+        "response": {
+          "status": 204,
+          "content": {
+            "mimeType": "text/plain",
+            "text": ""
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:09.635Z",
+        "time": 22,
+        "_resourceType": "image",
+        "request": {
+          "method": "GET",
+          "url": "https://admin.cloudpulse.io/static/img/avatar-placeholder.png?v=61"
+        },
+        "response": {
+          "status": 200,
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "image/png"
+            }
+          ],
+          "content": {
+            "mimeType": "image/png",
+            "text": "/* static asset */"
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:09.670Z",
+        "time": 22,
+        "_resourceType": "other",
+        "request": {
+          "method": "GET",
+          "url": "https://admin.cloudpulse.io/static/js/charts.chunk.js.map?v=62"
+        },
+        "response": {
+          "status": 200,
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "content": {
+            "mimeType": "application/json",
+            "text": "/* static asset */"
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:09.705Z",
+        "time": 9,
+        "request": {
+          "method": "OPTIONS",
+          "url": "https://admin.cloudpulse.io/api/v1/health"
+        },
+        "response": {
+          "status": 204,
+          "headers": [
+            {
+              "name": "Access-Control-Allow-Origin",
+              "value": "*"
+            }
+          ]
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:09.740Z",
+        "time": 22,
+        "_resourceType": "script",
+        "request": {
+          "method": "GET",
+          "url": "https://admin.cloudpulse.io/static/js/vendor.chunk.js?v=64"
+        },
+        "response": {
+          "status": 200,
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "application/javascript"
+            }
+          ],
+          "content": {
+            "mimeType": "application/javascript",
+            "text": "/* static asset */"
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:11.000Z",
+        "time": 95,
+        "request": {
+          "method": "POST",
+          "url": "https://admin.cloudpulse.io/api/v2/workspaces/ws_771a/invites",
+          "headers": [
+            {
+              "name": "Authorization",
+              "value": "Bearer eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJhZG1pbl8xMSIsInNjb3BlIjoiYWRtaW46d3JpdGUifQ.sigSaaSAdmin99887766"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "postData": {
+            "mimeType": "application/json",
+            "text": "{\"email\":\"new-engineer@example.com\",\"role\":\"MEMBER\"}"
+          }
+        },
+        "response": {
+          "status": 201,
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "content": {
+            "mimeType": "application/json",
+            "text": "{\"inviteId\":\"invt_3029\",\"status\":\"PENDING\",\"expiresAt\":\"2026-05-21T11:00:00Z\"}"
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:11.800Z",
+        "time": 82,
+        "request": {
+          "method": "PATCH",
+          "url": "https://admin.cloudpulse.io/api/v2/workspaces/ws_771a/seats",
+          "headers": [
+            {
+              "name": "Authorization",
+              "value": "Bearer eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJhZG1pbl8xMSIsInNjb3BlIjoiYWRtaW46d3JpdGUifQ.sigSaaSAdmin99887766"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "postData": {
+            "mimeType": "application/json",
+            "text": "{\"seatsLimit\":60,\"reason\":\"Q2 engineering onboarding\"}"
+          }
+        },
+        "response": {
+          "status": 200,
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "content": {
+            "mimeType": "application/json",
+            "text": "{\"workspaceId\":\"ws_771a\",\"seatsLimit\":60,\"updatedAt\":\"2026-05-14T11:00:12Z\"}"
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:12.400Z",
+        "time": 67,
+        "request": {
+          "method": "DELETE",
+          "url": "https://admin.cloudpulse.io/api/v2/workspaces/ws_771a/invites/invt_3029",
+          "headers": [
+            {
+              "name": "Authorization",
+              "value": "Bearer eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJhZG1pbl8xMSIsInNjb3BlIjoiYWRtaW46d3JpdGUifQ.sigSaaSAdmin99887766"
+            }
+          ]
+        },
+        "response": {
+          "status": 200,
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "content": {
+            "mimeType": "application/json",
+            "text": "{\"deleted\":true,\"inviteId\":\"invt_3029\"}"
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:13.000Z",
+        "time": 18,
+        "request": {
+          "method": "POST",
+          "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-99881122"
+        },
+        "response": {
+          "status": 204,
+          "content": {
+            "mimeType": "text/plain",
+            "text": ""
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:13.035Z",
+        "time": 22,
+        "_resourceType": "script",
+        "request": {
+          "method": "GET",
+          "url": "https://admin.cloudpulse.io/static/js/vendor.chunk.js?v=1"
+        },
+        "response": {
+          "status": 200,
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "application/javascript"
+            }
+          ],
+          "content": {
+            "mimeType": "application/javascript",
+            "text": "/* static asset */"
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:13.070Z",
+        "time": 22,
+        "_resourceType": "stylesheet",
+        "request": {
+          "method": "GET",
+          "url": "https://admin.cloudpulse.io/static/css/main.css?v=2"
+        },
+        "response": {
+          "status": 200,
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "text/css"
+            }
+          ],
+          "content": {
+            "mimeType": "text/css",
+            "text": "/* static asset */"
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:13.105Z",
+        "time": 22,
+        "_resourceType": "font",
+        "request": {
+          "method": "GET",
+          "url": "https://admin.cloudpulse.io/static/fonts/inter-var.woff2?v=3"
+        },
+        "response": {
+          "status": 200,
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "font/woff2"
+            }
+          ],
+          "content": {
+            "mimeType": "font/woff2",
+            "text": "/* static asset */"
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:13.140Z",
+        "time": 22,
+        "_resourceType": "image",
+        "request": {
+          "method": "GET",
+          "url": "https://admin.cloudpulse.io/static/img/logo-mark.svg?v=4"
+        },
+        "response": {
+          "status": 200,
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "image/svg+xml"
+            }
+          ],
+          "content": {
+            "mimeType": "image/svg+xml",
+            "text": "/* static asset */"
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:13.175Z",
+        "time": 18,
+        "request": {
+          "method": "POST",
+          "url": "https://us.i.posthog.com/e/"
+        },
+        "response": {
+          "status": 204,
+          "content": {
+            "mimeType": "text/plain",
+            "text": ""
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:13.210Z",
+        "time": 22,
+        "_resourceType": "other",
+        "request": {
+          "method": "GET",
+          "url": "https://admin.cloudpulse.io/static/js/charts.chunk.js.map?v=6"
+        },
+        "response": {
+          "status": 200,
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "content": {
+            "mimeType": "application/json",
+            "text": "/* static asset */"
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:13.245Z",
+        "time": 22,
+        "_resourceType": "script",
+        "request": {
+          "method": "GET",
+          "url": "https://admin.cloudpulse.io/static/js/app.bundle.js?v=7"
+        },
+        "response": {
+          "status": 200,
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "application/javascript"
+            }
+          ],
+          "content": {
+            "mimeType": "application/javascript",
+            "text": "/* static asset */"
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:13.280Z",
+        "time": 22,
+        "_resourceType": "script",
+        "request": {
+          "method": "GET",
+          "url": "https://admin.cloudpulse.io/static/js/vendor.chunk.js?v=8"
+        },
+        "response": {
+          "status": 200,
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "application/javascript"
+            }
+          ],
+          "content": {
+            "mimeType": "application/javascript",
+            "text": "/* static asset */"
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:13.315Z",
+        "time": 9,
+        "request": {
+          "method": "OPTIONS",
+          "url": "https://admin.cloudpulse.io/api/v1/health"
+        },
+        "response": {
+          "status": 204,
+          "headers": [
+            {
+              "name": "Access-Control-Allow-Origin",
+              "value": "*"
+            }
+          ]
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:13.350Z",
+        "time": 18,
+        "request": {
+          "method": "POST",
+          "url": "https://api.segment.io/v1/t"
+        },
+        "response": {
+          "status": 204,
+          "content": {
+            "mimeType": "text/plain",
+            "text": ""
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:13.385Z",
+        "time": 22,
+        "_resourceType": "image",
+        "request": {
+          "method": "GET",
+          "url": "https://admin.cloudpulse.io/static/img/logo-mark.svg?v=11"
+        },
+        "response": {
+          "status": 200,
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "image/svg+xml"
+            }
+          ],
+          "content": {
+            "mimeType": "image/svg+xml",
+            "text": "/* static asset */"
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:13.420Z",
+        "time": 22,
+        "_resourceType": "image",
+        "request": {
+          "method": "GET",
+          "url": "https://admin.cloudpulse.io/static/img/avatar-placeholder.png?v=12"
+        },
+        "response": {
+          "status": 200,
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "image/png"
+            }
+          ],
+          "content": {
+            "mimeType": "image/png",
+            "text": "/* static asset */"
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:13.455Z",
+        "time": 22,
+        "_resourceType": "other",
+        "request": {
+          "method": "GET",
+          "url": "https://admin.cloudpulse.io/static/js/charts.chunk.js.map?v=13"
+        },
+        "response": {
+          "status": 200,
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "content": {
+            "mimeType": "application/json",
+            "text": "/* static asset */"
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:13.490Z",
+        "time": 22,
+        "_resourceType": "script",
+        "request": {
+          "method": "GET",
+          "url": "https://admin.cloudpulse.io/static/js/app.bundle.js?v=14"
+        },
+        "response": {
+          "status": 200,
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "application/javascript"
+            }
+          ],
+          "content": {
+            "mimeType": "application/javascript",
+            "text": "/* static asset */"
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:13.525Z",
+        "time": 18,
+        "request": {
+          "method": "POST",
+          "url": "https://px.ads.linkedin.com/collect/"
+        },
+        "response": {
+          "status": 204,
+          "content": {
+            "mimeType": "text/plain",
+            "text": ""
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:13.560Z",
+        "time": 22,
+        "_resourceType": "stylesheet",
+        "request": {
+          "method": "GET",
+          "url": "https://admin.cloudpulse.io/static/css/main.css?v=16"
+        },
+        "response": {
+          "status": 200,
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "text/css"
+            }
+          ],
+          "content": {
+            "mimeType": "text/css",
+            "text": "/* static asset */"
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:13.595Z",
+        "time": 22,
+        "_resourceType": "font",
+        "request": {
+          "method": "GET",
+          "url": "https://admin.cloudpulse.io/static/fonts/inter-var.woff2?v=17"
+        },
+        "response": {
+          "status": 200,
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "font/woff2"
+            }
+          ],
+          "content": {
+            "mimeType": "font/woff2",
+            "text": "/* static asset */"
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:13.630Z",
+        "time": 9,
+        "request": {
+          "method": "OPTIONS",
+          "url": "https://admin.cloudpulse.io/api/v1/health"
+        },
+        "response": {
+          "status": 204,
+          "headers": [
+            {
+              "name": "Access-Control-Allow-Origin",
+              "value": "*"
+            }
+          ]
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:13.665Z",
+        "time": 22,
+        "_resourceType": "image",
+        "request": {
+          "method": "GET",
+          "url": "https://admin.cloudpulse.io/static/img/avatar-placeholder.png?v=19"
+        },
+        "response": {
+          "status": 200,
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "image/png"
+            }
+          ],
+          "content": {
+            "mimeType": "image/png",
+            "text": "/* static asset */"
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:13.700Z",
+        "time": 18,
+        "request": {
+          "method": "POST",
+          "url": "https://static.hotjar.com/c/hotjar-3321.js"
+        },
+        "response": {
+          "status": 204,
+          "content": {
+            "mimeType": "text/plain",
+            "text": ""
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:13.735Z",
+        "time": 22,
+        "_resourceType": "script",
+        "request": {
+          "method": "GET",
+          "url": "https://admin.cloudpulse.io/static/js/app.bundle.js?v=21"
+        },
+        "response": {
+          "status": 200,
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "application/javascript"
+            }
+          ],
+          "content": {
+            "mimeType": "application/javascript",
+            "text": "/* static asset */"
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:13.770Z",
+        "time": 22,
+        "_resourceType": "script",
+        "request": {
+          "method": "GET",
+          "url": "https://admin.cloudpulse.io/static/js/vendor.chunk.js?v=22"
+        },
+        "response": {
+          "status": 200,
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "application/javascript"
+            }
+          ],
+          "content": {
+            "mimeType": "application/javascript",
+            "text": "/* static asset */"
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:13.805Z",
+        "time": 22,
+        "_resourceType": "stylesheet",
+        "request": {
+          "method": "GET",
+          "url": "https://admin.cloudpulse.io/static/css/main.css?v=23"
+        },
+        "response": {
+          "status": 200,
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "text/css"
+            }
+          ],
+          "content": {
+            "mimeType": "text/css",
+            "text": "/* static asset */"
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:13.840Z",
+        "time": 22,
+        "_resourceType": "font",
+        "request": {
+          "method": "GET",
+          "url": "https://admin.cloudpulse.io/static/fonts/inter-var.woff2?v=24"
+        },
+        "response": {
+          "status": 200,
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "font/woff2"
+            }
+          ],
+          "content": {
+            "mimeType": "font/woff2",
+            "text": "/* static asset */"
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:13.875Z",
+        "time": 18,
+        "request": {
+          "method": "POST",
+          "url": "https://o45011.ingest.sentry.io/api/9912/envelope/"
+        },
+        "response": {
+          "status": 204,
+          "content": {
+            "mimeType": "text/plain",
+            "text": ""
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:13.910Z",
+        "time": 22,
+        "_resourceType": "image",
+        "request": {
+          "method": "GET",
+          "url": "https://admin.cloudpulse.io/static/img/avatar-placeholder.png?v=26"
+        },
+        "response": {
+          "status": 200,
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "image/png"
+            }
+          ],
+          "content": {
+            "mimeType": "image/png",
+            "text": "/* static asset */"
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:13.945Z",
+        "time": 9,
+        "request": {
+          "method": "OPTIONS",
+          "url": "https://admin.cloudpulse.io/api/v1/health"
+        },
+        "response": {
+          "status": 204,
+          "headers": [
+            {
+              "name": "Access-Control-Allow-Origin",
+              "value": "*"
+            }
+          ]
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:13.980Z",
+        "time": 22,
+        "_resourceType": "script",
+        "request": {
+          "method": "GET",
+          "url": "https://admin.cloudpulse.io/static/js/app.bundle.js?v=28"
+        },
+        "response": {
+          "status": 200,
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "application/javascript"
+            }
+          ],
+          "content": {
+            "mimeType": "application/javascript",
+            "text": "/* static asset */"
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:14.015Z",
+        "time": 22,
+        "_resourceType": "script",
+        "request": {
+          "method": "GET",
+          "url": "https://admin.cloudpulse.io/static/js/vendor.chunk.js?v=29"
+        },
+        "response": {
+          "status": 200,
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "application/javascript"
+            }
+          ],
+          "content": {
+            "mimeType": "application/javascript",
+            "text": "/* static asset */"
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:14.050Z",
+        "time": 18,
+        "request": {
+          "method": "POST",
+          "url": "https://browser-intake-datadoghq.com/api/v2/logs"
+        },
+        "response": {
+          "status": 204,
+          "content": {
+            "mimeType": "text/plain",
+            "text": ""
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:14.085Z",
+        "time": 22,
+        "_resourceType": "font",
+        "request": {
+          "method": "GET",
+          "url": "https://admin.cloudpulse.io/static/fonts/inter-var.woff2?v=31"
+        },
+        "response": {
+          "status": 200,
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "font/woff2"
+            }
+          ],
+          "content": {
+            "mimeType": "font/woff2",
+            "text": "/* static asset */"
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:14.120Z",
+        "time": 22,
+        "_resourceType": "image",
+        "request": {
+          "method": "GET",
+          "url": "https://admin.cloudpulse.io/static/img/logo-mark.svg?v=32"
+        },
+        "response": {
+          "status": 200,
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "image/svg+xml"
+            }
+          ],
+          "content": {
+            "mimeType": "image/svg+xml",
+            "text": "/* static asset */"
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:14.155Z",
+        "time": 22,
+        "_resourceType": "image",
+        "request": {
+          "method": "GET",
+          "url": "https://admin.cloudpulse.io/static/img/avatar-placeholder.png?v=33"
+        },
+        "response": {
+          "status": 200,
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "image/png"
+            }
+          ],
+          "content": {
+            "mimeType": "image/png",
+            "text": "/* static asset */"
+          }
+        }
+      },
+      {
+        "startedDateTime": "2026-05-14T11:00:14.190Z",
+        "time": 22,
+        "_resourceType": "other",
+        "request": {
+          "method": "GET",
+          "url": "https://admin.cloudpulse.io/static/js/charts.chunk.js.map?v=34"
+        },
+        "response": {
+          "status": 200,
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "content": {
+            "mimeType": "application/json",
+            "text": "/* static asset */"
+          }
+        }
+      }
+    ]
+  }
+}

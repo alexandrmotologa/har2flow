@@ -1,0 +1,23 @@
+{
+  "name": "@har2flow/cli",
+  "version": "0.1.0",
+  "type": "module",
+  "bin": {
+    "har2flow": "./dist/index.js"
+  },
+  "main": "./dist/index.js",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@har2flow/chain-solver": "*",
+    "@har2flow/emitters": "*",
+    "@har2flow/har-core": "*",
+    "@har2flow/schema-inferrer": "*"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "typescript": "^5.7.2"
+  }
+}
