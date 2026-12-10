@@ -1,12 +1,14 @@
 #!/usr/bin/env node
 import fs from 'node:fs';
 import path from 'node:path';
+import { diffDependencyGraphs } from '@har2flow/chain-solver';
 import { compileHarProject } from '@har2flow/emitters';
 import { DEFAULT_HAR_FILTER_CONFIG, type HarFilterConfig } from '@har2flow/har-core';
 
 interface ParsedArgs {
   command: string;
   targetFile?: string;
+  secondTargetFile?: string;
   outPath?: string;
   configPath?: string;
   name?: string;
@@ -25,6 +27,7 @@ Reverse-engineer browser .har captures into chained n8n workflows, OpenAPI 3.1 s
 Usage:
   har2flow inspect <file.har> [options]
   har2flow compile <file.har> [--out <dir>] [options]
+  har2flow diff <old.har> <new.har> [--json] [options]
   har2flow to-n8n <file.har> [-o workflow.n8n.json] [options]
   har2flow to-mcp <file.har> [-o ./mcp-server] [options]
   har2flow to-openapi <file.har> [-o openapi.yaml] [options]
@@ -86,6 +89,7 @@ function parseCliArgs(argv: string[]): ParsedArgs {
 
   result.command = positional[0] ?? '';
   result.targetFile = positional[1];
+  result.secondTargetFile = positional[2];
   return result;
 }
 
@@ -130,7 +134,7 @@ export function runCli(argv: string[]): number {
     return 0;
   }
 
-  const validCommands = new Set(['inspect', 'compile', 'to-n8n', 'to-mcp', 'to-openapi']);
+  const validCommands = new Set(['inspect', 'compile', 'diff', 'to-n8n', 'to-mcp', 'to-openapi']);
   if (!validCommands.has(args.command)) {
     process.stderr.write(`Unknown command "${args.command}". Run "har2flow --help".\n`);
     return 1;
@@ -148,6 +152,39 @@ export function runCli(argv: string[]): number {
 
   const rawHar = fs.readFileSync(absHarPath, 'utf8');
   const config = loadConfig(args);
+
+  if (args.command === 'diff') {
+    if (!args.secondTargetFile) {
+      process.stderr.write('Missing <new.har> argument for "diff".\n');
+      return 1;
+    }
+    const absNewPath = path.resolve(args.secondTargetFile);
+    if (!fs.existsSync(absNewPath)) {
+      process.stderr.write(`HAR file not found: ${absNewPath}\n`);
+      return 1;
+    }
+    const oldCompiled = compileHarProject(rawHar, config);
+    const newCompiled = compileHarProject(fs.readFileSync(absNewPath, 'utf8'), config);
+    const report = diffDependencyGraphs(oldCompiled.graph, newCompiled.graph);
+
+    if (args.jsonMode) {
+      process.stdout.write(`${JSON.stringify(report, null, 2)}\n`);
+    } else {
+      process.stdout.write(
+        [
+          `har2flow diff: ${path.basename(absHarPath)} -> ${path.basename(absNewPath)}`,
+          `Endpoints: ${report.oldEndpointCount} -> ${report.newEndpointCount}`,
+          `Added (${report.addedEndpoints.length}): ${report.addedEndpoints.join(', ') || 'none'}`,
+          `Removed (${report.removedEndpoints.length}): ${report.removedEndpoints.join(', ') || 'none'}`,
+          `Changed (${report.changedEndpoints.length}): ${report.changedEndpoints.map((c) => `${c.method} ${c.path} (${c.details.join('; ')})`).join(' | ') || 'none'}`,
+          `Auth chain changed: ${report.authChanged ? 'YES' : 'no'}`,
+          `Breaking changes: ${report.breakingChangesCount}`,
+        ].join('\n') + '\n',
+      );
+    }
+    return 0;
+  }
+
   const compiled = compileHarProject(rawHar, config);
 
   if (args.command === 'inspect') {
@@ -226,6 +263,12 @@ export function runCli(argv: string[]): number {
   fs.writeFileSync(path.join(outDir, 'workflow.n8n.json'), `${compiled.n8nJson}\n`, 'utf8');
   fs.writeFileSync(path.join(outDir, 'openapi.yaml'), compiled.spec.openApiYaml, 'utf8');
   fs.writeFileSync(path.join(outDir, 'schemas.zod.ts'), compiled.spec.zodFileContent, 'utf8');
+  fs.writeFileSync(path.join(outDir, 'replay.sh'), compiled.curlReplayScript, 'utf8');
+  fs.writeFileSync(
+    path.join(outDir, 'claude_desktop_config.json'),
+    `${compiled.mcpBundle.claudeMcpConfigJson}\n`,
+    'utf8',
+  );
   fs.writeFileSync(
     path.join(outDir, 'har2flow.config.json'),
     `${JSON.stringify(compiled.pipeline.config, null, 2)}\n`,

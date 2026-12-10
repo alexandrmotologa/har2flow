@@ -1,7 +1,12 @@
 import type { HarPipelineResult, NormalizedEntry, TokenObservation } from '@har2flow/har-core';
 import { evaluateDependencyExpressions } from './expression-eval.js';
-import type { DependencyEdge, DependencyGraph, DependencyTokenKind } from './types.js';
-import { clusterEndpoints } from './url-clusterer.js';
+import type {
+  DependencyEdge,
+  DependencyGraph,
+  DependencyTokenKind,
+  GraphOverrides,
+} from './types.js';
+import { clusterEndpoints, filter401RetryDuplicates } from './url-clusterer.js';
 
 const TRIVIAL_LITERALS = new Set([
   'true',
@@ -139,8 +144,36 @@ function formatTargetBindingLabel(consumer: TokenObservation): string {
   }
 }
 
-export function solveDependencyGraph(pipeline: HarPipelineResult): DependencyGraph {
-  const { entries, config } = pipeline;
+export function computeMinimalChainClusterIds(
+  clusters: { id: string; role: string }[],
+  edges: DependencyEdge[],
+  targetClusterId: string,
+): string[] {
+  const keep = new Set<string>([targetClusterId]);
+  const queue = [targetClusterId];
+
+  while (queue.length > 0) {
+    const curr = queue.shift()!;
+    for (const edge of edges) {
+      if (edge.targetClusterId === curr && !keep.has(edge.sourceClusterId)) {
+        keep.add(edge.sourceClusterId);
+        queue.push(edge.sourceClusterId);
+      }
+    }
+  }
+
+  // Always preserve chronological cluster ordering
+  return clusters.filter((c) => keep.has(c.id)).map((c) => c.id);
+}
+
+export function solveDependencyGraph(
+  pipeline: HarPipelineResult,
+  overrides: GraphOverrides = {},
+): DependencyGraph {
+  const { config } = pipeline;
+  const { filtered: entries, hasAutoRefreshFlow, skipped401Count } = filter401RetryDuplicates(
+    pipeline.entries,
+  );
 
   // Pass 1: detect which request_path observations match an earlier produced token
   // so URL clustering treats single-occurrence linked IDs as parameterized path params.
@@ -165,10 +198,10 @@ export function solveDependencyGraph(pipeline: HarPipelineResult): DependencyGra
     }
   }
 
-  const clusters = clusterEndpoints(entries, linkedPathSegments);
+  const allClusters = clusterEndpoints(entries, linkedPathSegments, overrides);
   const entryToClusterId: Record<string, string> = {};
   const entryStepNames: Record<string, string> = {};
-  for (const cluster of clusters) {
+  for (const cluster of allClusters) {
     for (const entryId of cluster.entryIds) {
       entryToClusterId[entryId] = cluster.id;
       entryStepNames[entryId] = cluster.stepName;
@@ -257,23 +290,51 @@ export function solveDependencyGraph(pipeline: HarPipelineResult): DependencyGra
 
       if (tokenKind === 'cursor' && sourceClusterId === targetClusterId) {
         paginationEdgeIds.push(edgeId);
+        const clusterObj = allClusters.find((c) => c.id === targetClusterId);
+        if (clusterObj && consumer.location === 'request_query') {
+          clusterObj.paginationParam = consumer.keyName;
+          clusterObj.paginationResponsePath = bestMatch.producer.path;
+        }
       }
     }
   }
 
-  const authRootIds = clusters.filter((c) => c.role === 'auth_root').map((c) => c.id);
-  const csrfHandshakeIds = clusters.filter((c) => c.role === 'csrf_handshake').map((c) => c.id);
+  // Apply minimal chain slice or excludedClusterIds overrides cleanly
+  const excludedSet = new Set(overrides.excludedClusterIds ?? []);
+  let activeClusterIds: Set<string>;
+  if (overrides.onlyTargetClusterId && allClusters.some((c) => c.id === overrides.onlyTargetClusterId)) {
+    const sliceIds = computeMinimalChainClusterIds(allClusters, edges, overrides.onlyTargetClusterId);
+    activeClusterIds = new Set(sliceIds.filter((id) => !excludedSet.has(id)));
+  } else {
+    activeClusterIds = new Set(
+      allClusters.map((c) => c.id).filter((id) => !excludedSet.has(id)),
+    );
+  }
 
-  const evaluations = evaluateDependencyExpressions(edges, entries);
+  const activeClusters = allClusters.filter((c) => activeClusterIds.has(c.id));
+  const activeEdges = edges.filter(
+    (e) => activeClusterIds.has(e.sourceClusterId) && activeClusterIds.has(e.targetClusterId),
+  );
+  const activePaginationIds = paginationEdgeIds.filter((id) =>
+    activeEdges.some((e) => e.id === id),
+  );
+
+  const authRootIds = activeClusters.filter((c) => c.role === 'auth_root').map((c) => c.id);
+  const csrfHandshakeIds = activeClusters.filter((c) => c.role === 'csrf_handshake').map((c) => c.id);
+
+  const evaluations = evaluateDependencyExpressions(activeEdges, entries);
 
   return {
-    clusters,
-    edges,
+    clusters: activeClusters,
+    allClusters,
+    edges: activeEdges,
     entryToClusterId,
     entryStepNames,
     authRootIds,
     csrfHandshakeIds,
-    paginationEdgeIds,
+    paginationEdgeIds: activePaginationIds,
+    hasAutoRefreshFlow,
+    skipped401Count,
     evaluations,
   };
 }

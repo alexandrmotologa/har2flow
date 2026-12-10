@@ -37,8 +37,10 @@ export interface McpServerBundle {
     '.env.example': string;
     'schemas.ts': string;
     'server.ts': string;
+    'server.test.ts': string;
   };
   toolNames: string[];
+  claudeMcpConfigJson: string;
 }
 
 export interface SecurityAuditCheck {

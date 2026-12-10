@@ -2,7 +2,7 @@
 
 import type { HarFilterConfig } from '@har2flow/har-core';
 import type { CompiledHarProject } from '@har2flow/emitters';
-import { ShieldAlert, ShieldCheck, X } from 'lucide-react';
+import { Filter, ShieldAlert, ShieldCheck, X } from 'lucide-react';
 import { useState } from 'react';
 
 interface MetricsStripProps {
@@ -10,6 +10,7 @@ interface MetricsStripProps {
   config: HarFilterConfig;
   onUpdateConfig: (next: Partial<HarFilterConfig>) => void;
   onOpenSecurityAudit: () => void;
+  onOpenNoiseInspector: () => void;
 }
 
 export function MetricsStrip({
@@ -17,6 +18,7 @@ export function MetricsStrip({
   config,
   onUpdateConfig,
   onOpenSecurityAudit,
+  onOpenNoiseInspector,
 }: MetricsStripProps) {
   const [excludeInput, setExcludeInput] = useState('');
   const { stats } = compiled.pipeline;
@@ -41,9 +43,9 @@ export function MetricsStrip({
             <span className="stat-value">{stats.rawCount} requests</span>
           </div>
           <div className="stat-item">
-            <span className="stat-label">API Endpoints</span>
+            <span className="stat-label">Active Endpoints</span>
             <span className="stat-value stat-value-accent">
-              {compiled.graph.clusters.length} clustered ({stats.retainedCount} hits)
+              {compiled.graph.clusters.length}/{compiled.graph.allClusters.length} routes ({stats.retainedCount} hits)
             </span>
           </div>
           <div className="stat-item">
@@ -62,18 +64,36 @@ export function MetricsStrip({
           </div>
         </div>
 
-        <button
-          type="button"
-          className={`btn btn-sm ${auditOk ? 'btn-active' : ''}`}
-          onClick={onOpenSecurityAudit}
-        >
-          {auditOk ? (
-            <ShieldCheck size={15} aria-hidden="true" />
-          ) : (
-            <ShieldAlert size={15} aria-hidden="true" />
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
+          {compiled.graph.skipped401Count > 0 && (
+            <span className="role-pill tabular">
+              {compiled.graph.skipped401Count}x 401 refresh collapsed
+            </span>
           )}
-          <span>Security &amp; Redaction Audit ({compiled.securityAudit.checks.filter((c) => c.passed).length}/{compiled.securityAudit.checks.length})</span>
-        </button>
+          <button
+            type="button"
+            className="btn btn-sm"
+            onClick={onOpenNoiseInspector}
+          >
+            <Filter size={14} aria-hidden="true" />
+            <span>Inspect Stripped ({stats.strippedCount})</span>
+          </button>
+          <button
+            type="button"
+            className={`btn btn-sm ${auditOk ? 'btn-active' : ''}`}
+            onClick={onOpenSecurityAudit}
+          >
+            {auditOk ? (
+              <ShieldCheck size={15} aria-hidden="true" />
+            ) : (
+              <ShieldAlert size={15} aria-hidden="true" />
+            )}
+            <span>
+              Security Audit ({compiled.securityAudit.checks.filter((c) => c.passed).length}/
+              {compiled.securityAudit.checks.length})
+            </span>
+          </button>
+        </div>
       </div>
 
       <div className="filter-bar">
@@ -131,7 +151,23 @@ export function MetricsStrip({
                 })
               }
             >
-              <span>{dom}</span>
+              <span>-{dom}</span>
+              <X size={12} aria-hidden="true" />
+            </button>
+          ))}
+          {(config.forceIncludeDomains ?? []).map((dom) => (
+            <button
+              key={dom}
+              type="button"
+              className="btn btn-sm btn-active"
+              aria-label={`Remove restored domain ${dom}`}
+              onClick={() =>
+                onUpdateConfig({
+                  forceIncludeDomains: (config.forceIncludeDomains ?? []).filter((d) => d !== dom),
+                })
+              }
+            >
+              <span>+{dom}</span>
               <X size={12} aria-hidden="true" />
             </button>
           ))}

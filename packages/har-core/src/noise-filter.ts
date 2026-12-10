@@ -163,8 +163,11 @@ export function evaluateEntryRelevance(
   }
 
   const hostname = parsedUrl.hostname.toLowerCase();
+  const isForceIncluded =
+    Boolean(config.forceIncludeDomains?.length) &&
+    matchesDomainList(hostname, config.forceIncludeDomains ?? []);
 
-  if (config.includeDomains.length > 0 && !matchesDomainList(hostname, config.includeDomains)) {
+  if (!isForceIncluded && config.includeDomains.length > 0 && !matchesDomainList(hostname, config.includeDomains)) {
     return {
       keep: false,
       weight: 0,
@@ -173,7 +176,7 @@ export function evaluateEntryRelevance(
     };
   }
 
-  if (matchesDomainList(hostname, config.excludeDomains)) {
+  if (!isForceIncluded && matchesDomainList(hostname, config.excludeDomains)) {
     return {
       keep: false,
       weight: 0,
@@ -182,7 +185,7 @@ export function evaluateEntryRelevance(
     };
   }
 
-  if (matchesDomainList(hostname, TRACKER_DOMAIN_SUFFIXES)) {
+  if (!isForceIncluded && matchesDomainList(hostname, TRACKER_DOMAIN_SUFFIXES)) {
     return {
       keep: false,
       weight: 0,

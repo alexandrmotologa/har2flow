@@ -1,5 +1,5 @@
-import type { NormalizedEntry } from '@har2flow/har-core';
-import type { EndpointCluster, EndpointRole, PathParamDefinition } from './types.js';
+import type { NormalizedEntry, RequestBodyEncoding } from '@har2flow/har-core';
+import type { EndpointCluster, EndpointRole, GraphOverrides, PathParamDefinition } from './types.js';
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 const PREFIXED_ID_RE = /^[a-z]{2,6}_[a-zA-Z0-9]{3,}$/;
@@ -162,9 +162,57 @@ function buildOperationId(
   return candidate;
 }
 
+export function filter401RetryDuplicates(entries: NormalizedEntry[]): {
+  filtered: NormalizedEntry[];
+  hasAutoRefreshFlow: boolean;
+  skipped401Count: number;
+} {
+  const toSkip = new Set<string>();
+  let hasAutoRefreshFlow = false;
+
+  for (let i = 0; i < entries.length; i += 1) {
+    const curr = entries[i]!;
+    if (curr.status !== 401) continue;
+
+    // Look ahead for an auth/refresh call followed by a 2xx retry of the same method + pathname
+    let sawRefresh = false;
+    for (let j = i + 1; j < entries.length && j <= i + 5; j += 1) {
+      const next = entries[j]!;
+      const pLower = next.pathname.toLowerCase();
+      if (
+        next.method === 'POST' &&
+        (pLower.includes('oauth') || pLower.includes('refresh') || pLower.includes('token') || pLower.includes('auth')) &&
+        next.status >= 200 &&
+        next.status < 300
+      ) {
+        sawRefresh = true;
+      }
+      if (
+        sawRefresh &&
+        next.method === curr.method &&
+        next.origin === curr.origin &&
+        next.pathname === curr.pathname &&
+        next.status >= 200 &&
+        next.status < 300
+      ) {
+        toSkip.add(curr.id);
+        hasAutoRefreshFlow = true;
+        break;
+      }
+    }
+  }
+
+  return {
+    filtered: entries.filter((e) => !toSkip.has(e.id)),
+    hasAutoRefreshFlow,
+    skipped401Count: toSkip.size,
+  };
+}
+
 export function clusterEndpoints(
   entries: NormalizedEntry[],
   linkedPathSegments: Map<string, Set<number>> = new Map(),
+  overrides: GraphOverrides = {},
 ): EndpointCluster[] {
   // Bucket entries by (method, origin, segmentCount, graphqlOp) preserving structural identity
   const buckets = new Map<string, NormalizedEntry[]>();
@@ -212,11 +260,13 @@ export function clusterEndpoints(
   const clusters: EndpointCluster[] = [];
 
   refinedGroups.forEach((group, groupIdx) => {
+    const clusterId = `cluster_${groupIdx + 1}`;
     const first = group[0]!;
     const segCount = first.pathSegments.length;
     const usedParamNames = new Set<string>();
     const pathParams: PathParamDefinition[] = [];
     const templateSegments: string[] = [];
+    const customParams = overrides.paramNameOverrides?.[clusterId] ?? {};
 
     for (let idx = 0; idx < segCount; idx += 1) {
       const valuesAtIdx = group.map((e) => e.pathSegments[idx]!);
@@ -228,7 +278,8 @@ export function clusterEndpoints(
         anyLinked;
 
       if (looksDynamic) {
-        const paramName = deriveParamName(first.pathSegments, idx, usedParamNames);
+        const defaultName = deriveParamName(first.pathSegments, idx, usedParamNames);
+        const paramName = customParams[defaultName] ?? defaultName;
         pathParams.push({
           name: paramName,
           segmentIndex: idx,
@@ -244,7 +295,8 @@ export function clusterEndpoints(
     const parameterizedPath = `/${templateSegments.join('/')}`;
     const role = classifyEndpointRole(group, parameterizedPath);
     const gqlOp = first.graphql?.operationName;
-    const operationId = buildOperationId(first.method, parameterizedPath, gqlOp, usedOperationIds);
+    const defaultOperationId = buildOperationId(first.method, parameterizedPath, gqlOp, usedOperationIds);
+    const operationId = overrides.operationIdOverrides?.[clusterId]?.trim() || defaultOperationId;
 
     const pathLabel = templateSegments
       .filter((s) => !s.startsWith('{') && !/^api$/i.test(s) && !/^v\d+$/i.test(s))
@@ -253,7 +305,9 @@ export function clusterEndpoints(
       .filter(Boolean)
       .join('_') || 'Root';
 
-    let stepName = `Step_${groupIdx + 1}_${toPascalToken(first.method)}_${gqlOp ? toPascalToken(gqlOp) : pathLabel}`;
+    let stepName =
+      overrides.stepNameOverrides?.[clusterId]?.trim() ||
+      `Step_${groupIdx + 1}_${toPascalToken(first.method)}_${gqlOp ? toPascalToken(gqlOp) : pathLabel}`;
     let stepSuffix = 2;
     while (usedStepNames.has(stepName)) {
       stepName = `${stepName}_${stepSuffix}`;
@@ -268,6 +322,9 @@ export function clusterEndpoints(
       }
     }
 
+    const requestBodyEncoding: RequestBodyEncoding =
+      group.find((e) => e.requestBodyEncoding !== 'none')?.requestBodyEncoding ?? 'none';
+
     const isPaginationEndpoint =
       queryKeySet.has('cursor') ||
       queryKeySet.has('page') ||
@@ -277,7 +334,7 @@ export function clusterEndpoints(
       );
 
     clusters.push({
-      id: `cluster_${groupIdx + 1}`,
+      id: clusterId,
       operationId,
       stepName,
       role,
@@ -290,6 +347,7 @@ export function clusterEndpoints(
       entries: group,
       graphqlOperationName: gqlOp,
       graphqlOperationType: first.graphql?.operationType,
+      requestBodyEncoding,
       isPaginationEndpoint,
     });
   });

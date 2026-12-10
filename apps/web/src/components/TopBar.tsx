@@ -1,6 +1,6 @@
 'use client';
 
-import { Lock, Upload, Workflow } from 'lucide-react';
+import { ClipboardPaste, History, Lock, Upload, Workflow } from 'lucide-react';
 import { useRef } from 'react';
 import { SAMPLE_CAPTURES, type SampleCapture } from '../samples';
 
@@ -8,16 +8,24 @@ interface TopBarProps {
   activeSampleId: SampleCapture['id'] | 'custom';
   customFileName: string | null;
   compileMs: number;
+  isCompiling: boolean;
+  savedCount: number;
   onSelectSample: (sample: SampleCapture) => void;
   onUploadFile: (file: File) => void;
+  onOpenPasteModal: () => void;
+  onOpenHistoryModal: () => void;
 }
 
 export function TopBar({
   activeSampleId,
   customFileName,
   compileMs,
+  isCompiling,
+  savedCount,
   onSelectSample,
   onUploadFile,
+  onOpenPasteModal,
+  onOpenHistoryModal,
 }: TopBarProps) {
   const inputRef = useRef<HTMLInputElement | null>(null);
 
@@ -33,9 +41,16 @@ export function TopBar({
             {customFileName ? `Active capture: ${customFileName}` : 'Browser HAR to n8n & MCP Compiler'}
           </div>
         </div>
-        <span className="privacy-pill tabular" title="All parsing, redaction, and code generation run strictly in your browser">
+        <span
+          className="privacy-pill tabular"
+          title="All parsing, redaction, and code generation run strictly in your browser Web Worker"
+        >
           <Lock size={13} aria-hidden="true" />
-          <span>Local Browser Processing · 0 Uploads ({compileMs} ms)</span>
+          <span>
+            {isCompiling
+              ? 'Compiling in Worker...'
+              : `Local Browser Worker · 0 Uploads (${compileMs} ms)`}
+          </span>
         </span>
       </div>
 
@@ -56,6 +71,16 @@ export function TopBar({
             );
           })}
         </div>
+
+        <button type="button" className="btn btn-sm" onClick={onOpenPasteModal}>
+          <ClipboardPaste size={14} aria-hidden="true" />
+          <span>Paste cURL/HAR</span>
+        </button>
+
+        <button type="button" className="btn btn-sm tabular" onClick={onOpenHistoryModal}>
+          <History size={14} aria-hidden="true" />
+          <span>History ({savedCount})</span>
+        </button>
 
         <input
           ref={inputRef}

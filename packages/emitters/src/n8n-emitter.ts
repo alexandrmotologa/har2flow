@@ -223,18 +223,71 @@ export function emitN8nWorkflow(
       }
     }
 
-    // Body
+    // Body (JSON vs form-urlencoded vs multipart)
     let jsonBodyObj: Record<string, unknown> | null = null;
+    let formBodyParams: Array<{ name: string; value: string }> | null = null;
+
     if (sample.requestBody && typeof sample.requestBody === 'object' && !Array.isArray(sample.requestBody)) {
-      jsonBodyObj = structuredClone(sample.requestBody as Record<string, unknown>);
+      const cloned = structuredClone(sample.requestBody as Record<string, unknown>);
       for (const bEdge of incoming) {
         if (bEdge.targetLocation === 'request_body') {
-          setNestedObjectValue(jsonBodyObj, bEdge.targetPath, bEdge.n8nExpression);
+          setNestedObjectValue(cloned, bEdge.targetPath, bEdge.n8nExpression);
         }
+      }
+      if (
+        cluster.requestBodyEncoding === 'form-urlencoded' ||
+        cluster.requestBodyEncoding === 'multipart'
+      ) {
+        formBodyParams = Object.entries(cloned).map(([k, v]) => ({
+          name: k,
+          value: typeof v === 'string' ? v : JSON.stringify(v),
+        }));
+      } else {
+        jsonBodyObj = cloned;
       }
     }
 
     const needsFullResponse = outgoingNonJson.length > 0;
+    const paginationOptions =
+      cluster.isPaginationEndpoint && cluster.paginationParam && cluster.paginationResponsePath
+        ? {
+            pagination: {
+              paginationMode: 'updateAParameterInEachRequest',
+              parameters: {
+                parameters: [
+                  {
+                    type: 'qs',
+                    name: cluster.paginationParam,
+                    value: `={{ $response.body${cluster.paginationResponsePath.startsWith('$.') ? '.' + cluster.paginationResponsePath.slice(2) : ''} }}`,
+                  },
+                ],
+              },
+              paginationCompleteWhen: 'responseIsEmpty',
+            },
+          }
+        : {};
+
+    const bodyParamsConfig =
+      formBodyParams !== null
+        ? {
+            sendBody: true,
+            contentType:
+              cluster.requestBodyEncoding === 'multipart'
+                ? 'multipart-form-data'
+                : 'form-urlencoded',
+            specifyBody: 'keypair',
+            bodyParameters: { parameters: formBodyParams },
+          }
+        : jsonBodyObj !== null
+          ? {
+              sendBody: true,
+              specifyBody: 'json',
+              jsonBody: `=${JSON.stringify(jsonBodyObj, null, 2)}`,
+            }
+          : {
+              sendBody: false,
+            };
+
     const httpParams: Record<string, unknown> = {
       method: cluster.method,
       url: urlExpr,
@@ -243,15 +296,10 @@ export function emitN8nWorkflow(
       ...(queryParameters.length > 0 ? { queryParameters: { parameters: queryParameters } } : {}),
       sendHeaders: headerParameters.length > 0,
       ...(headerParameters.length > 0 ? { headerParameters: { parameters: headerParameters } } : {}),
-      sendBody: jsonBodyObj !== null,
-      ...(jsonBodyObj !== null
-        ? {
-            specifyBody: 'json',
-            jsonBody: `=${JSON.stringify(jsonBodyObj, null, 2)}`,
-          }
-        : {}),
+      ...bodyParamsConfig,
       options: {
         ...(needsFullResponse ? { response: { response: { fullResponse: true } } } : {}),
+        ...paginationOptions,
       },
     };
 

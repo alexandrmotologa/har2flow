@@ -1,6 +1,8 @@
 'use client';
 
 import type { DependencyEdge, DependencyGraph } from '@har2flow/chain-solver';
+import { ZoomIn, ZoomOut } from 'lucide-react';
+import { useState } from 'react';
 
 interface AuthChainDagProps {
   graph: DependencyGraph;
@@ -21,6 +23,16 @@ const TOKEN_COLORS: Record<DependencyEdge['tokenKind'], string> = {
   other: '#94a3b8',
 };
 
+type TokenFilter = 'all' | 'bearer' | 'cookie' | 'csrf' | 'entity';
+
+function matchesTokenFilter(kind: DependencyEdge['tokenKind'], filter: TokenFilter): boolean {
+  if (filter === 'all') return true;
+  if (filter === 'bearer') return kind === 'jwt' || kind === 'oauth_token' || kind === 'api_key';
+  if (filter === 'cookie') return kind === 'session_cookie';
+  if (filter === 'csrf') return kind === 'csrf';
+  return kind === 'entity_id' || kind === 'cursor' || kind === 'other';
+}
+
 export function AuthChainDag({
   graph,
   selectedClusterId,
@@ -28,15 +40,24 @@ export function AuthChainDag({
   onSelectCluster,
   onSelectEdge,
 }: AuthChainDagProps) {
+  const [zoom, setZoom] = useState(1);
+  const [tokenFilter, setTokenFilter] = useState<TokenFilter>('all');
+  const [focusHighlight, setFocusHighlight] = useState(false);
+
   const clusters = graph.clusters;
+  const visibleEdges = graph.edges.filter((e) => matchesTokenFilter(e.tokenKind, tokenFilter));
+
   const nodeWidth = 196;
   const nodeHeight = 76;
   const gapX = 56;
   const startX = 24;
   const nodeY = 128;
 
-  const svgWidth = Math.max(680, startX * 2 + clusters.length * nodeWidth + Math.max(0, clusters.length - 1) * gapX);
-  const svgHeight = 250;
+  const baseWidth = Math.max(
+    680,
+    startX * 2 + clusters.length * nodeWidth + Math.max(0, clusters.length - 1) * gapX,
+  );
+  const baseHeight = 250;
 
   const clusterPositions = new Map<string, { x: number; y: number; cx: number; topY: number }>();
   clusters.forEach((c, idx) => {
@@ -49,30 +70,91 @@ export function AuthChainDag({
     });
   });
 
-  // Deduplicate cluster-to-cluster edges for SVG readability while keeping full list selectable below
-  const activeEdge = graph.edges.find((e) => e.id === selectedEdgeId) ?? graph.edges[0] ?? null;
+  const activeEdge =
+    visibleEdges.find((e) => e.id === selectedEdgeId) ?? visibleEdges[0] ?? null;
   const activeEval = activeEdge
     ? graph.evaluations.find((ev) => ev.edgeId === activeEdge.id) ?? null
     : null;
+
+  const connectedToSelected = new Set<string>([selectedClusterId]);
+  if (focusHighlight && selectedClusterId) {
+    for (const e of visibleEdges) {
+      if (e.sourceClusterId === selectedClusterId || e.targetClusterId === selectedClusterId) {
+        connectedToSelected.add(e.sourceClusterId);
+        connectedToSelected.add(e.targetClusterId);
+      }
+    }
+  }
 
   return (
     <section className="panel" aria-label="Authentication and data dependency graph">
       <div className="panel-header">
         <h2 className="panel-title">Auth &amp; Token Dependency Graph</h2>
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, fontSize: 11, color: 'var(--color-muted-foreground)' }}>
-          <span style={{ color: '#22c55e' }}>Bearer / OAuth</span>
-          <span style={{ color: '#38bdf8' }}>Session Cookie</span>
-          <span style={{ color: '#f59e0b' }}>HTML / Header CSRF</span>
-          <span style={{ color: '#a78bfa' }}>Entity ID / Cursor</span>
+        <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 6 }}>
+          <div className="tab-strip" role="group" aria-label="Filter dependency edges">
+            {(
+              [
+                { id: 'all', label: 'All' },
+                { id: 'bearer', label: 'Bearer/OAuth' },
+                { id: 'cookie', label: 'Cookie' },
+                { id: 'csrf', label: 'CSRF' },
+                { id: 'entity', label: 'ID/Cursor' },
+              ] as const
+            ).map((f) => (
+              <button
+                key={f.id}
+                type="button"
+                aria-pressed={tokenFilter === f.id}
+                className={`btn btn-sm ${tokenFilter === f.id ? 'btn-active' : ''}`}
+                onClick={() => setTokenFilter(f.id)}
+              >
+                {f.label}
+              </button>
+            ))}
+          </div>
+
+          <button
+            type="button"
+            aria-pressed={focusHighlight}
+            className={`btn btn-sm ${focusHighlight ? 'btn-active' : ''}`}
+            onClick={() => setFocusHighlight((prev) => !prev)}
+          >
+            Focus Selected
+          </button>
+
+          <button
+            type="button"
+            className="btn btn-sm"
+            aria-label="Zoom out graph"
+            onClick={() => setZoom((z) => Math.max(0.65, Number((z - 0.15).toFixed(2))))}
+          >
+            <ZoomOut size={13} aria-hidden="true" />
+          </button>
+          <button
+            type="button"
+            className="btn btn-sm tabular"
+            aria-label="Reset graph zoom"
+            onClick={() => setZoom(1)}
+          >
+            {Math.round(zoom * 100)}%
+          </button>
+          <button
+            type="button"
+            className="btn btn-sm"
+            aria-label="Zoom in graph"
+            onClick={() => setZoom((z) => Math.min(1.6, Number((z + 0.15).toFixed(2))))}
+          >
+            <ZoomIn size={13} aria-hidden="true" />
+          </button>
         </div>
       </div>
 
       <div className="panel-body">
         <div className="dag-scroll">
           <svg
-            width={svgWidth}
-            height={svgHeight}
-            viewBox={`0 0 ${svgWidth} ${svgHeight}`}
+            width={Math.round(baseWidth * zoom)}
+            height={Math.round(baseHeight * zoom)}
+            viewBox={`0 0 ${baseWidth} ${baseHeight}`}
             aria-label="Directed acyclic graph showing token and ID propagation across API steps"
           >
             <defs>
@@ -104,12 +186,16 @@ export function AuthChainDag({
             })}
 
             {/* Dependency arcs */}
-            {graph.edges.map((edge, edgeIdx) => {
+            {visibleEdges.map((edge, edgeIdx) => {
               const src = clusterPositions.get(edge.sourceClusterId);
               const dst = clusterPositions.get(edge.targetClusterId);
               if (!src || !dst) return null;
 
               const isSelected = activeEdge?.id === edge.id;
+              const isRelated =
+                !focusHighlight ||
+                edge.sourceClusterId === selectedClusterId ||
+                edge.targetClusterId === selectedClusterId;
               const color = TOKEN_COLORS[edge.tokenKind];
               const isSelfLoop = edge.sourceClusterId === edge.targetClusterId;
               const arcHeight = isSelfLoop
@@ -126,7 +212,7 @@ export function AuthChainDag({
                   role="button"
                   tabIndex={0}
                   aria-label={`Inspect dependency ${edge.sourceKey} from ${edge.sourceStepName} to ${edge.targetStepName} (${edge.targetBindingLabel})`}
-                  style={{ cursor: 'pointer' }}
+                  style={{ cursor: 'pointer', opacity: isRelated ? 1 : 0.18 }}
                   onClick={() => onSelectEdge(edge.id)}
                   onKeyDown={(e) => {
                     if (e.key === 'Enter' || e.key === ' ') {
@@ -135,18 +221,13 @@ export function AuthChainDag({
                     }
                   }}
                 >
-                  <path
-                    d={pathD}
-                    fill="none"
-                    stroke="transparent"
-                    strokeWidth={12}
-                  />
+                  <path d={pathD} fill="none" stroke="transparent" strokeWidth={12} />
                   <path
                     d={pathD}
                     fill="none"
                     stroke={isSelected ? '#f8fafc' : color}
                     strokeWidth={isSelected ? 2.5 : 1.5}
-                    strokeOpacity={isSelected ? 1 : 0.72}
+                    strokeOpacity={isSelected ? 1 : 0.78}
                     markerEnd={isSelected ? 'url(#arrow-active)' : undefined}
                   />
                 </g>
@@ -157,6 +238,7 @@ export function AuthChainDag({
             {clusters.map((cluster, idx) => {
               const pos = clusterPositions.get(cluster.id)!;
               const isSelected = cluster.id === selectedClusterId;
+              const isDimmed = focusHighlight && !connectedToSelected.has(cluster.id);
               const shortPath =
                 cluster.parameterizedPath.length > 26
                   ? `...${cluster.parameterizedPath.slice(-23)}`
@@ -167,7 +249,7 @@ export function AuthChainDag({
                   key={cluster.id}
                   role="button"
                   tabIndex={0}
-                  style={{ cursor: 'pointer' }}
+                  style={{ cursor: 'pointer', opacity: isDimmed ? 0.3 : 1 }}
                   onClick={() => onSelectCluster(cluster.id)}
                   onKeyDown={(e) => {
                     if (e.key === 'Enter' || e.key === ' ') {
@@ -237,10 +319,9 @@ export function AuthChainDag({
           </svg>
         </div>
 
-        {/* Accessible keyboard-navigable edge chips */}
-        {graph.edges.length > 0 && (
+        {visibleEdges.length > 0 && (
           <div className="edge-chip-list" role="listbox" aria-label="Inferred dependency bindings">
-            {graph.edges.map((edge) => {
+            {visibleEdges.map((edge) => {
               const isSelected = activeEdge?.id === edge.id;
               return (
                 <button
@@ -270,15 +351,16 @@ export function AuthChainDag({
           </div>
         )}
 
-        {/* Live Expression Evaluator */}
         {activeEdge && (
           <div className="eval-box" aria-label="Live n8n expression evaluator">
             <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
               <span style={{ fontSize: 12, fontWeight: 600 }}>
-                Expression Trace: {activeEdge.sourceStepName} ({activeEdge.sourcePath}) to {activeEdge.targetStepName} ({activeEdge.targetBindingLabel})
+                Expression Trace: {activeEdge.sourceStepName} ({activeEdge.sourcePath}) to{' '}
+                {activeEdge.targetStepName} ({activeEdge.targetBindingLabel})
               </span>
               <span className="role-pill tabular">
-                confidence {(activeEdge.confidence * 100).toFixed(0)}% · {activeEval?.verified ? 'verified' : 'unverified'}
+                confidence {(activeEdge.confidence * 100).toFixed(0)}% ·{' '}
+                {activeEval?.verified ? 'verified' : 'unverified'}
               </span>
             </div>
             <div className="mono" style={{ fontSize: 12, color: '#86efac', overflowWrap: 'anywhere' }}>

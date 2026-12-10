@@ -115,5 +115,73 @@ describe('emitters n8n + MCP + security audit', () => {
     expect((schemasAst as unknown as { parseDiagnostics?: unknown[] }).parseDiagnostics ?? []).toHaveLength(0);
     expect(compiled.mcpBundle.toolNames).toContain('refresh_portal_session');
     expect(compiled.mcpBundle.toolNames.length).toBeGreaterThanOrEqual(3);
+    expect(compiled.mcpBundle.files['server.test.ts']).toContain('describe(');
+    expect(compiled.mcpBundle.claudeMcpConfigJson).toContain('mcpServers');
+    expect(compiled.curlReplayScript).toContain('#!/usr/bin/env bash');
+  });
+
+  it('emits form-urlencoded body params and n8n pagination options when detected', () => {
+    const archive: HarArchive = {
+      log: {
+        entries: [
+          {
+            startedDateTime: '2026-05-01T12:00:00.000Z',
+            request: {
+              method: 'POST',
+              url: 'https://legacy.erp.test/login',
+              headers: [{ name: 'Content-Type', value: 'application/x-www-form-urlencoded' }],
+              postData: {
+                mimeType: 'application/x-www-form-urlencoded',
+                text: 'username=ops&password=FormSecretPassword9',
+              },
+            },
+            response: {
+              status: 200,
+              headers: [
+                { name: 'Content-Type', value: 'application/json' },
+                { name: 'Set-Cookie', value: 'sid=sess_form_8812; Path=/; HttpOnly' },
+              ],
+              content: { mimeType: 'application/json', text: JSON.stringify({ ok: true }) },
+            },
+          },
+          {
+            startedDateTime: '2026-05-01T12:00:01.000Z',
+            request: {
+              method: 'GET',
+              url: 'https://legacy.erp.test/api/items?limit=50',
+              headers: [{ name: 'Cookie', value: 'sid=sess_form_8812' }],
+            },
+            response: {
+              status: 200,
+              headers: [{ name: 'Content-Type', value: 'application/json' }],
+              content: {
+                mimeType: 'application/json',
+                text: JSON.stringify({ items: [{ id: 'itm_1' }], next_cursor: 'cur_page_2_881' }),
+              },
+            },
+          },
+          {
+            startedDateTime: '2026-05-01T12:00:02.000Z',
+            request: {
+              method: 'GET',
+              url: 'https://legacy.erp.test/api/items?limit=50&cursor=cur_page_2_881',
+              headers: [{ name: 'Cookie', value: 'sid=sess_form_8812' }],
+            },
+            response: {
+              status: 200,
+              headers: [{ name: 'Content-Type', value: 'application/json' }],
+              content: { mimeType: 'application/json', text: JSON.stringify({ items: [], next_cursor: null }) },
+            },
+          },
+        ],
+      },
+    };
+
+    const compiled = compileHarProject(archive, { salt: 'form-pag-test' });
+    const loginNode = compiled.n8nWorkflow.nodes.find((n) => n.name.includes('Login'));
+    const itemsNode = compiled.n8nWorkflow.nodes.find((n) => n.name.includes('Items'));
+    expect(loginNode?.parameters.contentType).toBe('form-urlencoded');
+    expect((itemsNode?.parameters.options as Record<string, unknown>)?.pagination).toBeDefined();
+    expect(compiled.mcpBundle.files['server.ts']).toContain('application/x-www-form-urlencoded');
   });
 });

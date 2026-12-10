@@ -1,4 +1,4 @@
-import type { HttpMethod, NormalizedEntry, TokenObservation } from '@har2flow/har-core';
+import type { HttpMethod, NormalizedEntry, RequestBodyEncoding, TokenObservation } from '@har2flow/har-core';
 
 export type EndpointRole =
   | 'auth_root'
@@ -37,7 +37,18 @@ export interface EndpointCluster {
   entries: NormalizedEntry[];
   graphqlOperationName?: string;
   graphqlOperationType?: 'query' | 'mutation' | 'subscription' | 'unknown';
+  requestBodyEncoding: RequestBodyEncoding;
   isPaginationEndpoint: boolean;
+  paginationParam?: string;
+  paginationResponsePath?: string;
+}
+
+export interface GraphOverrides {
+  excludedClusterIds?: string[];
+  onlyTargetClusterId?: string;
+  stepNameOverrides?: Record<string, string>;
+  operationIdOverrides?: Record<string, string>;
+  paramNameOverrides?: Record<string, Record<string, string>>;
 }
 
 export interface DependencyEdge {
@@ -74,11 +85,14 @@ export interface ExpressionEvaluationResult {
 
 export interface DependencyGraph {
   clusters: EndpointCluster[];
+  allClusters: EndpointCluster[];
   edges: DependencyEdge[];
   entryToClusterId: Record<string, string>;
   entryStepNames: Record<string, string>;
   authRootIds: string[];
   csrfHandshakeIds: string[];
   paginationEdgeIds: string[];
+  hasAutoRefreshFlow: boolean;
+  skipped401Count: number;
   evaluations: ExpressionEvaluationResult[];
 }

@@ -43,10 +43,13 @@ function renderAuthBootstrapCode(
   for (const cluster of [...authClusters, ...csrfClusters]) {
     const sample = cluster.entries[0]!;
     const outgoing = edges.filter((e) => e.sourceClusterId === cluster.id);
-    const bodySnippet =
+    const isFormUrlEncoded = cluster.requestBodyEncoding === 'form-urlencoded';
+    const bodyExpr =
       sample.requestBody && typeof sample.requestBody === 'object'
-        ? JSON.stringify(sample.requestBody)
-            .replace(/"\{\{\$env\.([A-Z0-9_]+)\}\}"/g, 'process.env.$1 ?? ""')
+        ? JSON.stringify(sample.requestBody).replace(
+            /"\{\{\$env\.([A-Z0-9_]+)\}\}"/g,
+            'process.env.$1 ?? ""',
+          )
         : null;
 
     const lines: string[] = [
@@ -55,11 +58,17 @@ function renderAuthBootstrapCode(
       `    const res = await fetch(\`\${BASE_URL}${cluster.parameterizedPath}\`, {`,
       `      method: ${JSON.stringify(cluster.method)},`,
       `      headers: {`,
-      `        'Content-Type': 'application/json',`,
+      `        'Content-Type': ${JSON.stringify(isFormUrlEncoded ? 'application/x-www-form-urlencoded' : 'application/json')},`,
       `        ...(state.cookieHeader ? { Cookie: state.cookieHeader } : {}),`,
       `        ...(state.bearerToken ? { Authorization: \`Bearer \${state.bearerToken}\` } : {}),`,
       `      },`,
-      ...(bodySnippet ? [`      body: JSON.stringify(${bodySnippet}),`] : []),
+      ...(bodyExpr
+        ? [
+            isFormUrlEncoded
+              ? `      body: new URLSearchParams(Object.entries(${bodyExpr}).map(([k, v]) => [k, String(v ?? '')])).toString(),`
+              : `      body: JSON.stringify(${bodyExpr}),`,
+          ]
+        : []),
       `    });`,
       `    const setCookies = typeof res.headers.getSetCookie === 'function' ? res.headers.getSetCookie() : [];`,
       `    if (setCookies.length > 0) {`,
@@ -135,6 +144,7 @@ export function emitMcpServerBundle(
       scripts: {
         start: 'tsx server.ts',
         build: 'tsc --noEmit',
+        test: 'vitest run',
       },
       dependencies: {
         '@modelcontextprotocol/sdk': '^1.12.0',
@@ -144,6 +154,7 @@ export function emitMcpServerBundle(
         '@types/node': '^22.10.2',
         tsx: '^4.19.2',
         typescript: '^5.7.2',
+        vitest: '^3.0.4',
       },
     },
     null,
@@ -160,7 +171,7 @@ export function emitMcpServerBundle(
         esModuleInterop: true,
         skipLibCheck: true,
       },
-      include: ['server.ts', 'schemas.ts'],
+      include: ['server.ts', 'schemas.ts', 'server.test.ts'],
     },
     null,
     2,
@@ -209,7 +220,26 @@ export function emitMcpServerBundle(
       ) || graph.edges.some((e) => e.targetClusterId === cluster.id && (e.tokenKind === 'jwt' || e.tokenKind === 'oauth_token'));
 
     const hasBody = cluster.entries.some((e) => e.requestBody !== null);
+    const isFormUrlEncoded = cluster.requestBodyEncoding === 'form-urlencoded';
     const hasQuery = cluster.queryParamKeys.length > 0;
+
+    // Build enriched description citing upstream data dependencies
+    const upstreamHints = graph.edges
+      .filter(
+        (e) =>
+          e.targetClusterId === cluster.id &&
+          (e.tokenKind === 'entity_id' || e.tokenKind === 'cursor'),
+      )
+      .map((e) => {
+        const srcCluster = graph.clusters.find((c) => c.id === e.sourceClusterId);
+        const srcTool = srcCluster ? toSnakeToolName(srcCluster.operationId) : e.sourceStepName;
+        return `${e.targetKey} from ${srcTool}`;
+      });
+    const uniqueHints = Array.from(new Set(upstreamHints));
+    const descriptionText =
+      uniqueHints.length > 0
+        ? `${cluster.method} ${cluster.parameterizedPath} (${cluster.role}). Upstream inputs: ${uniqueHints.join(', ')}.`
+        : `${cluster.method} ${cluster.parameterizedPath} (${cluster.role})`;
 
     const queryCode = hasQuery
       ? `
@@ -247,10 +277,16 @@ export function emitMcpServerBundle(
     }`
       : '';
 
+    const bodyInitLine = hasBody
+      ? isFormUrlEncoded
+        ? `body: new URLSearchParams(Object.entries(((input as Record<string, unknown>).body ?? {}) as Record<string, unknown>).map(([k, v]) => [k, String(v ?? '')])).toString(),`
+        : `body: JSON.stringify((input as Record<string, unknown>).body ?? {}),`
+      : '';
+
     toolBlocks.push(`
 server.tool(
   ${JSON.stringify(toolName)},
-  ${JSON.stringify(`${cluster.method} ${cluster.parameterizedPath} (${cluster.role})`)},
+  ${JSON.stringify(descriptionText)},
   ${inputSchemaExpr},
   {
     readOnlyHint: ${!isMutation},
@@ -262,19 +298,27 @@ server.tool(
 ${queryCode}
     const targetUrl = \`\${BASE_URL}${pathBuilder}\${querySuffix}\`;
 ${dryRunGuard}
-    const headers: Record<string, string> = {
+    const buildHeaders = (): Record<string, string> => ({
       'Accept': 'application/json',
       ...(state.cookieHeader ? { 'Cookie': state.cookieHeader } : {}),
       ${usesBearer ? `...(state.bearerToken ? { 'Authorization': \`Bearer \${state.bearerToken}\` } : {}),` : ''}
       ${usesCsrf ? `...(state.csrfToken ? { 'x-csrf-token': state.csrfToken } : {}),` : ''}
-      ${hasBody ? `'Content-Type': 'application/json',` : ''}
-    };
-
-    const response = await fetch(targetUrl, {
-      method: ${JSON.stringify(cluster.method)},
-      headers,
-      ${hasBody ? `body: JSON.stringify((input as Record<string, unknown>).body ?? {}),` : ''}
+      ${hasBody ? `'Content-Type': ${JSON.stringify(isFormUrlEncoded ? 'application/x-www-form-urlencoded' : 'application/json')},` : ''}
     });
+
+    let response = await fetch(targetUrl, {
+      method: ${JSON.stringify(cluster.method)},
+      headers: buildHeaders(),
+      ${bodyInitLine}
+    });
+    if (response.status === 401) {
+      await ensureAuthenticated(true);
+      response = await fetch(targetUrl, {
+        method: ${JSON.stringify(cluster.method)},
+        headers: buildHeaders(),
+        ${bodyInitLine}
+      });
+    }
     const text = await response.text();
     return {
       content: [{
@@ -373,6 +417,43 @@ main().catch((err) => {
 });
 `;
 
+  const schemaImports = operationalClusters.map((c) => `${toPascal(c.operationId)}InputSchema`);
+  const serverTestTs = `import { describe, expect, it } from 'vitest';
+import * as schemas from './schemas.js';
+
+describe('${packageName} schema smoke suite', () => {
+  it('exports valid Zod schemas for all operational endpoints', () => {
+    const expected = ${JSON.stringify(schemaImports)};
+    for (const key of expected) {
+      const schema = (schemas as Record<string, { safeParse?: unknown }>)[key];
+      expect(schema).toBeDefined();
+      expect(typeof schema?.safeParse).toBe('function');
+    }
+  });
+});
+`;
+
+  const envMap: Record<string, string> = {
+    HAR2FLOW_BASE_URL: pipeline.primaryOrigin || 'https://portal.example.com',
+  };
+  for (const v of envVars) {
+    envMap[renderEnvKey(v)] = `<set-${renderEnvKey(v).toLowerCase()}>`;
+  }
+
+  const claudeMcpConfigJson = JSON.stringify(
+    {
+      mcpServers: {
+        [packageName]: {
+          command: 'npx',
+          args: ['tsx', `./${packageName}/server.ts`],
+          env: envMap,
+        },
+      },
+    },
+    null,
+    2,
+  );
+
   return {
     packageName,
     files: {
@@ -381,7 +462,9 @@ main().catch((err) => {
       '.env.example': envExampleLines.join('\n'),
       'schemas.ts': spec.zodFileContent,
       'server.ts': serverTs,
+      'server.test.ts': serverTestTs,
     },
     toolNames: ['refresh_portal_session', ...toolNames],
+    claudeMcpConfigJson,
   };
 }

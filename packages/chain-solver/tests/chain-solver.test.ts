@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { parseAndSanitizeHar, type HarArchive } from '@har2flow/har-core';
-import { solveDependencyGraph } from '../src/index.js';
+import { diffDependencyGraphs, solveDependencyGraph } from '../src/index.js';
 
 describe('chain-solver DAG and URL clustering', () => {
   it('reconstructs multi-step cookie + HTML CSRF + path ID + pagination chains', () => {
@@ -163,5 +163,97 @@ describe('chain-solver DAG and URL clustering', () => {
 
     expect(graph.paginationEdgeIds).toHaveLength(1);
     expect(graph.evaluations.every((ev) => ev.verified)).toBe(true);
+  });
+
+  it('collapses 401 -> refresh -> retry duplicates, supports overrides + minimal chain slice, and diffs graphs', () => {
+    const archive: HarArchive = {
+      log: {
+        entries: [
+          {
+            startedDateTime: '2026-05-01T10:00:00.000Z',
+            request: {
+              method: 'POST',
+              url: 'https://api.saas.io/oauth/token',
+              headers: [{ name: 'Content-Type', value: 'application/json' }],
+              postData: { mimeType: 'application/json', text: JSON.stringify({ refresh_token: 'rt_old_111' }) },
+            },
+            response: {
+              status: 200,
+              headers: [{ name: 'Content-Type', value: 'application/json' }],
+              content: { mimeType: 'application/json', text: JSON.stringify({ access_token: 'tok_v1_aaaa' }) },
+            },
+          },
+          {
+            startedDateTime: '2026-05-01T10:00:01.000Z',
+            request: {
+              method: 'GET',
+              url: 'https://api.saas.io/api/v1/projects',
+              headers: [{ name: 'Authorization', value: 'Bearer tok_expired_000' }],
+            },
+            response: {
+              status: 401,
+              headers: [{ name: 'Content-Type', value: 'application/json' }],
+              content: { mimeType: 'application/json', text: JSON.stringify({ error: 'expired' }) },
+            },
+          },
+          {
+            startedDateTime: '2026-05-01T10:00:02.000Z',
+            request: {
+              method: 'POST',
+              url: 'https://api.saas.io/oauth/token',
+              headers: [{ name: 'Content-Type', value: 'application/json' }],
+              postData: { mimeType: 'application/json', text: JSON.stringify({ refresh_token: 'rt_old_111' }) },
+            },
+            response: {
+              status: 200,
+              headers: [{ name: 'Content-Type', value: 'application/json' }],
+              content: { mimeType: 'application/json', text: JSON.stringify({ access_token: 'tok_v2_bbbb' }) },
+            },
+          },
+          {
+            startedDateTime: '2026-05-01T10:00:03.000Z',
+            request: {
+              method: 'GET',
+              url: 'https://api.saas.io/api/v1/projects',
+              headers: [{ name: 'Authorization', value: 'Bearer tok_v2_bbbb' }],
+            },
+            response: {
+              status: 200,
+              headers: [{ name: 'Content-Type', value: 'application/json' }],
+              content: { mimeType: 'application/json', text: JSON.stringify({ items: [{ id: 'prj_991' }] }) },
+            },
+          },
+          {
+            startedDateTime: '2026-05-01T10:00:04.000Z',
+            request: {
+              method: 'GET',
+              url: 'https://api.saas.io/api/v1/notifications',
+              headers: [{ name: 'Authorization', value: 'Bearer tok_v2_bbbb' }],
+            },
+            response: {
+              status: 200,
+              headers: [{ name: 'Content-Type', value: 'application/json' }],
+              content: { mimeType: 'application/json', text: JSON.stringify({ unread: 2 }) },
+            },
+          },
+        ],
+      },
+    };
+
+    const sanitized = parseAndSanitizeHar(archive, { salt: 'refresh-test' });
+    const full = solveDependencyGraph(sanitized);
+    expect(full.hasAutoRefreshFlow).toBe(true);
+    expect(full.skipped401Count).toBe(1);
+
+    const projectsCluster = full.clusters.find((c) => c.parameterizedPath === '/api/v1/projects')!;
+    const sliced = solveDependencyGraph(sanitized, {
+      onlyTargetClusterId: projectsCluster.id,
+      stepNameOverrides: { [projectsCluster.id]: 'Fetch_Projects' },
+    });
+    expect(sliced.clusters.some((c) => c.parameterizedPath === '/api/v1/notifications')).toBe(false);
+    expect(sliced.clusters.some((c) => c.stepName === 'Fetch_Projects')).toBe(true);
+
+    const diff = diffDependencyGraphs(full, sliced);
+    expect(diff.removedEndpoints).toContain('GET /api/v1/notifications');
   });
 });

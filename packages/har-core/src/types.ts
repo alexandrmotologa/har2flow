@@ -88,10 +88,18 @@ export interface HarFilterConfig {
   keepGraphql: boolean;
   includeDomains: string[];
   excludeDomains: string[];
+  forceIncludeDomains?: string[];
   salt?: string;
   minTokenLength: number;
   minEntropyBits: number;
 }
+
+export type RequestBodyEncoding =
+  | 'json'
+  | 'form-urlencoded'
+  | 'multipart'
+  | 'text'
+  | 'none';
 
 export type NoiseCategory =
   | 'static_asset'
@@ -187,6 +195,7 @@ export interface NormalizedEntry {
   requestHeaders: Record<string, string>;
   requestCookies: Record<string, string>;
   requestMimeType: string;
+  requestBodyEncoding: RequestBodyEncoding;
   requestBody: unknown;
   requestRawText: string | null;
   status: number;

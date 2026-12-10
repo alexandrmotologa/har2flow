@@ -22,11 +22,21 @@ describe('har2flow CLI', () => {
       expect(fs.existsSync(path.join(outDir, 'workflow.n8n.json'))).toBe(true);
       expect(fs.existsSync(path.join(outDir, 'openapi.yaml'))).toBe(true);
       expect(fs.existsSync(path.join(outDir, 'schemas.zod.ts'))).toBe(true);
+      expect(fs.existsSync(path.join(outDir, 'replay.sh'))).toBe(true);
+      expect(fs.existsSync(path.join(outDir, 'claude_desktop_config.json'))).toBe(true);
       expect(fs.existsSync(path.join(outDir, 'har2flow.config.json'))).toBe(true);
       expect(fs.existsSync(path.join(outDir, 'har2flow.report.json'))).toBe(true);
       expect(fs.existsSync(path.join(outDir, 'mcp-server', 'server.ts'))).toBe(true);
+      expect(fs.existsSync(path.join(outDir, 'mcp-server', 'server.test.ts'))).toBe(true);
       expect(fs.existsSync(path.join(outDir, 'mcp-server', '.env.example'))).toBe(true);
     }
+
+    const diffCode = runCli([
+      'diff',
+      path.join(examplesDir, 'erp-invoices.har'),
+      path.join(examplesDir, 'saas-admin.har'),
+    ]);
+    expect(diffCode).toBe(0);
 
     fs.rmSync(tmpDir, { recursive: true, force: true });
   });

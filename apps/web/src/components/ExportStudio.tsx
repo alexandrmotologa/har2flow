@@ -9,12 +9,13 @@ interface ExportStudioProps {
   compiled: CompiledHarProject;
 }
 
-type ExportTab = 'n8n' | 'mcp' | 'openapi' | 'zod' | 'config';
+type ExportTab = 'n8n' | 'mcp' | 'openapi' | 'zod' | 'curl' | 'config';
 type McpFileKey = keyof McpServerBundle['files'];
 
 const MCP_FILE_KEYS: McpFileKey[] = [
   'server.ts',
   'schemas.ts',
+  'server.test.ts',
   'package.json',
   'tsconfig.json',
   '.env.example',
@@ -49,15 +50,17 @@ export function ExportStudio({ compiled }: ExportStudioProps) {
         return compiled.spec.openApiYaml;
       case 'zod':
         return compiled.spec.zodFileContent;
+      case 'curl':
+        return compiled.curlReplayScript;
       case 'config':
         return JSON.stringify(compiled.pipeline.config, null, 2);
     }
   })();
 
-  const handleCopy = async () => {
+  const handleCopy = async (textToCopy = activeContent, key = `${activeTab}:${mcpFile}`) => {
     try {
-      await navigator.clipboard.writeText(activeContent);
-      setCopiedKey(`${activeTab}:${mcpFile}`);
+      await navigator.clipboard.writeText(textToCopy);
+      setCopiedKey(key);
       setTimeout(() => setCopiedKey(null), 1600);
     } catch {
       // Clipboard fallback ignored
@@ -71,15 +74,19 @@ export function ExportStudio({ compiled }: ExportStudioProps) {
       const zipped = zipSync({
         'server.ts': strToU8(compiled.mcpBundle.files['server.ts']),
         'schemas.ts': strToU8(compiled.mcpBundle.files['schemas.ts']),
+        'server.test.ts': strToU8(compiled.mcpBundle.files['server.test.ts']),
         'package.json': strToU8(compiled.mcpBundle.files['package.json']),
         'tsconfig.json': strToU8(compiled.mcpBundle.files['tsconfig.json']),
         '.env.example': strToU8(compiled.mcpBundle.files['.env.example']),
+        'claude_desktop_config.json': strToU8(`${compiled.mcpBundle.claudeMcpConfigJson}\n`),
       });
       triggerDownload(`${compiled.mcpBundle.packageName}.zip`, zipped, 'application/zip');
     } else if (activeTab === 'openapi') {
       triggerDownload('openapi.yaml', compiled.spec.openApiYaml, 'text/yaml');
     } else if (activeTab === 'zod') {
       triggerDownload('schemas.zod.ts', compiled.spec.zodFileContent, 'text/typescript');
+    } else if (activeTab === 'curl') {
+      triggerDownload('replay.sh', compiled.curlReplayScript, 'text/x-shellscript');
     } else {
       triggerDownload(
         'har2flow.config.json',
@@ -90,6 +97,7 @@ export function ExportStudio({ compiled }: ExportStudioProps) {
   };
 
   const isCopied = copiedKey === `${activeTab}:${mcpFile}`;
+  const isClaudeCopied = copiedKey === 'claude-config';
 
   return (
     <section className="panel" aria-label="Compiled output exports">
@@ -134,6 +142,15 @@ export function ExportStudio({ compiled }: ExportStudioProps) {
           <button
             type="button"
             role="tab"
+            aria-selected={activeTab === 'curl'}
+            className={`btn btn-sm ${activeTab === 'curl' ? 'btn-active' : ''}`}
+            onClick={() => setActiveTab('curl')}
+          >
+            cURL Chain
+          </button>
+          <button
+            type="button"
+            role="tab"
             aria-selected={activeTab === 'config'}
             className={`btn btn-sm ${activeTab === 'config' ? 'btn-active' : ''}`}
             onClick={() => setActiveTab('config')}
@@ -143,7 +160,7 @@ export function ExportStudio({ compiled }: ExportStudioProps) {
         </div>
 
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
-          <button type="button" className="btn btn-sm" onClick={handleCopy}>
+          <button type="button" className="btn btn-sm" onClick={() => handleCopy()}>
             {isCopied ? <Check size={13} aria-hidden="true" /> : <Copy size={13} aria-hidden="true" />}
             <span>{isCopied ? 'Copied' : 'Copy'}</span>
           </button>
@@ -180,6 +197,27 @@ export function ExportStudio({ compiled }: ExportStudioProps) {
         <pre className="code-block" tabIndex={0} aria-label="Generated export output">
           {activeContent}
         </pre>
+
+        {activeTab === 'mcp' && (
+          <div className="eval-box" style={{ marginTop: 12 }}>
+            <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
+              <span style={{ fontSize: 12, fontWeight: 600 }}>
+                Claude Desktop / Cursor MCP Config (claude_desktop_config.json)
+              </span>
+              <button
+                type="button"
+                className="btn btn-sm"
+                onClick={() => handleCopy(compiled.mcpBundle.claudeMcpConfigJson, 'claude-config')}
+              >
+                {isClaudeCopied ? <Check size={12} aria-hidden="true" /> : <Copy size={12} aria-hidden="true" />}
+                <span>{isClaudeCopied ? 'Copied Config' : 'Copy MCP Config'}</span>
+              </button>
+            </div>
+            <pre className="code-block" style={{ maxHeight: 160 }} tabIndex={0} aria-label="Claude Desktop MCP JSON snippet">
+              {compiled.mcpBundle.claudeMcpConfigJson}
+            </pre>
+          </div>
+        )}
       </div>
     </section>
   );

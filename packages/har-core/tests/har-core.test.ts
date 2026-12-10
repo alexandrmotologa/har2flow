@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   extractHtmlCsrfTokens,
   parseAndSanitizeHar,
+  parseClipboardCaptureToHar,
   saltedFingerprint,
   sha256Hex,
   shannonEntropy,
@@ -184,5 +185,19 @@ describe('har-core noise compression & secret redaction', () => {
       operationType: 'mutation',
       variables: { id: 'inv_551' },
     });
+  });
+
+  it('parses DevTools cURL and fetch() snippets into valid HAR archives and detects form-urlencoded encoding', () => {
+    const curlSnippet = `curl 'https://legacy.erp.local/login' -X POST -H 'Content-Type: application/x-www-form-urlencoded' --data-raw 'username=ops&password=SecretValue123'`;
+    const fromCurl = parseClipboardCaptureToHar(curlSnippet);
+    expect(fromCurl.log.entries).toHaveLength(1);
+    const parsedCurl = parseAndSanitizeHar(fromCurl, { salt: 'curl-salt' });
+    expect(parsedCurl.entries[0]!.requestBodyEncoding).toBe('form-urlencoded');
+    expect(JSON.stringify(parsedCurl.entries[0]!.requestBody)).not.toContain('SecretValue123');
+
+    const fetchSnippet = `fetch("https://api.app.io/v1/orders", { "method": "POST", "headers": { "authorization": "Bearer tok_abc_123456" }, "body": "{\\"item\\":\\"box\\"}" });`;
+    const fromFetch = parseClipboardCaptureToHar(fetchSnippet);
+    expect(fromFetch.log.entries).toHaveLength(1);
+    expect(fromFetch.log.entries[0]!.request.method).toBe('POST');
   });
 });

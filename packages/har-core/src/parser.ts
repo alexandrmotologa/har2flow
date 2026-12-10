@@ -13,6 +13,7 @@ import type {
   NoiseCategory,
   NormalizedEntry,
   RedactedSecret,
+  RequestBodyEncoding,
   StrippedEntrySummary,
   TokenObservation,
 } from './types.js';
@@ -82,6 +83,7 @@ export const DEFAULT_HAR_FILTER_CONFIG: HarFilterConfig = {
   keepGraphql: true,
   includeDomains: [],
   excludeDomains: [],
+  forceIncludeDomains: [],
   minTokenLength: 4,
   minEntropyBits: 1.8,
 };
@@ -301,6 +303,7 @@ export function parseAndSanitizeHar(
     ...partialConfig,
     includeDomains: partialConfig.includeDomains ?? DEFAULT_HAR_FILTER_CONFIG.includeDomains,
     excludeDomains: partialConfig.excludeDomains ?? DEFAULT_HAR_FILTER_CONFIG.excludeDomains,
+    forceIncludeDomains: partialConfig.forceIncludeDomains ?? DEFAULT_HAR_FILTER_CONFIG.forceIncludeDomains,
   };
 
   const salt = config.salt || generateSessionSalt();
@@ -434,15 +437,27 @@ export function parseAndSanitizeHar(
     const graphql = config.keepGraphql ? detectGraphql(url, rawReqJson) : null;
 
     let sanitizedReqBody: unknown = null;
+    let requestBodyEncoding: RequestBodyEncoding = 'none';
+    const reqMimeLower = reqMime.toLowerCase();
+
     if (rawReqJson !== null) {
+      requestBodyEncoding = 'json';
       const tree = redactor.redactJsonTree(rawReqJson, 'request_body', 'request_body', '$', 'body');
       sanitizedReqBody = tree.sanitized;
       consumedTokens.push(...tree.observations);
     } else if (rawReqForm !== null) {
+      requestBodyEncoding = reqMimeLower.includes('multipart/form-data')
+        ? 'multipart'
+        : 'form-urlencoded';
       const tree = redactor.redactJsonTree(rawReqForm, 'request_body', 'request_body', '$', 'form');
       sanitizedReqBody = tree.sanitized;
       consumedTokens.push(...tree.observations);
     } else if (rawEntry.request.postData?.text) {
+      requestBodyEncoding = reqMimeLower.includes('multipart/form-data')
+        ? 'multipart'
+        : reqMimeLower.includes('form-urlencoded')
+          ? 'form-urlencoded'
+          : 'text';
       sanitizedReqBody = rawEntry.request.postData.text;
     }
 
@@ -550,6 +565,7 @@ export function parseAndSanitizeHar(
       requestHeaders,
       requestCookies,
       requestMimeType: reqMime,
+      requestBodyEncoding,
       requestBody: sanitizedReqBody,
       requestRawText: rawReqForm ? JSON.stringify(sanitizedReqBody) : null,
       status: rawEntry.response.status,

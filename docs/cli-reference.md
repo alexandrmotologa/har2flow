@@ -16,8 +16,15 @@ Compiles all targets into `<dir>`:
 - `<dir>/workflow.n8n.json`
 - `<dir>/openapi.yaml`
 - `<dir>/schemas.zod.ts`
-- `<dir>/mcp-server/` (`server.ts`, `schemas.ts`, `package.json`, `tsconfig.json`, `.env.example`)
+- `<dir>/replay.sh`
+- `<dir>/claude_desktop_config.json`
+- `<dir>/har2flow.config.json`
 - `<dir>/har2flow.report.json`
+- `<dir>/mcp-server/` (`server.ts`, `schemas.ts`, `server.test.ts`, `package.json`, `tsconfig.json`, `.env.example`)
+
+### `har2flow diff <old.har> <new.har>`
+
+Compares two `.har` captures and reports added endpoints, removed endpoints, request/response field changes, body encoding shifts, and authentication chain changes. Pass `--json` for machine-readable output.
 
 ### Single-target commands
 
