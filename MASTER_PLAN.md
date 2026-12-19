@@ -164,7 +164,7 @@ Enterprise engineers are reluctant to upload `.har` files containing production 
 ## 7. Directory Structure
 
 ```
-B:\workgit\har2flow\
+har2flow/
 ├── packages/
 │   ├── har-core/                    # Streaming .har parser, noise filter, salted hash PII redactor
 │   ├── chain-solver/                # Producer-consumer token/ID DAG builder & URL clustering
